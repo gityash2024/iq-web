@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'DICOM SR Without Tears', description: 'Practical notes from imaging deployments.' }; export default function Page(){return <InsightDetail slug="insight-dicom-sr"/>}

@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
+import { InsightCard } from '../components/Cards';
+import { insights } from '../data/site';
+export const metadata: Metadata = { title: 'Insights', description: 'Research notes, deployment patterns, and opinions worth defending.' };
+export default function Insights() { return <><section className="page-hero"><div className="section"><Eyebrow>Insights</Eyebrow><h1>Research notes, deployment patterns, and <em>opinions worth defending.</em></h1><p>Notes from the teams building explainable, reliable AI for healthcare.</p></div></section><section className="section"><SectionHeader eyebrow="Latest notes" title={<>Read the thinking behind <em>the product.</em></>} /><div className="insight-grid">{insights.map(item => <InsightCard key={item.slug} item={item} />)}</div></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Stay in the loop</Eyebrow><h2>Get the next note in your inbox.</h2><p>Monthly research notes on explainability, interoperability, and clinical AI operations.</p></div><ButtonLink href="/contact">Subscribe</ButtonLink></div></section></>; }

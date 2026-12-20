@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Scaling Imaging Analytics Across Multi-site Operations', description: 'Federated monitoring with per-site reviewers.' }; export default function Page(){return <CaseDetail slug="case-multi-site"/>}

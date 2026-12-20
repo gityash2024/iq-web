@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Trust is a Feature', description: 'Building reliable AI systems in healthcare.' }; export default function Page(){return <InsightDetail slug="insight-trust-feature"/>}

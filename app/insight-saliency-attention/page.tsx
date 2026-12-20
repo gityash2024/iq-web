@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Saliency vs. Attention', description: 'A practitioner’s field guide.' }; export default function Page(){return <InsightDetail slug="insight-saliency-attention"/>}

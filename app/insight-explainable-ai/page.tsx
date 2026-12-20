@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'What Explainable AI Means in Medical Imaging', description: 'Three signals every radiology team should demand.' }; export default function Page(){return <InsightDetail slug="insight-explainable-ai"/>}

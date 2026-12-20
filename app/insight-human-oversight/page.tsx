@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Human Oversight in AI Diagnostics', description: 'Clinician-in-the-loop patterns that work.' }; export default function Page(){return <InsightDetail slug="insight-human-oversight"/>}

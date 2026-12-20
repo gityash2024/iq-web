@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import { Eyebrow } from '../components/Shell';
+import { ContactPanel } from '../components/Detail';
+export const metadata: Metadata = { title: 'Contact', description: 'Talk to ImagingIQ about a demo, a pilot, a partnership, or research.' };
+export default function Contact() { return <><section className="page-hero"><div className="section"><Eyebrow>Contact</Eyebrow><h1>Let&apos;s <em>talk.</em></h1><p>Tell us what you are exploring. We will connect you with the right person and a clear next step.</p></div></section><ContactPanel /><section className="section"><div className="metrics-grid"><div className="metric"><strong style={{fontSize:'1.5rem'}}>hello@imagingiq.ai</strong><span>General inquiries</span></div><div className="metric"><strong style={{fontSize:'1.5rem'}}>Gurugram</strong><span>Haryana · India</span></div><div className="metric"><strong style={{fontSize:'1.5rem'}}>2 days</strong><span>Typical response</span></div><div className="metric"><strong style={{fontSize:'1.5rem'}}>Remote</strong><span>Also happy to meet virtually</span></div></div></section></>; }

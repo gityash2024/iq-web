@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Explainable Triage Support for Radiology Worklists', description: 'Prioritization with transparency across 14 facilities.' }; export default function Page(){return <CaseDetail slug="case-radiology-triage"/>}

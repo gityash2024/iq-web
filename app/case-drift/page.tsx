@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Production Monitoring with Drift Detection', description: 'Find model drift early with a shared operating picture.' }; export default function Page(){return <CaseDetail slug="case-drift"/>}

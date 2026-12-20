@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Clinician-in-the-Loop Review Workflow', description: 'Trustworthy AI insights with mandatory human sign-off.' }; export default function Page(){return <CaseDetail slug="case-clinician-loop"/>}

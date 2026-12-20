@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { InsightDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Drift Monitoring for Clinical Models', description: 'What we watch and how often.' }; export default function Page(){return <InsightDetail slug="insight-drift-monitoring"/>}

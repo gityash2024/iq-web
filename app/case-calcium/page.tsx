@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Real-time CT Coronary Calcium Scoring at Scale', description: 'Structured, auditable quantification for the reading room.' }; export default function Page(){return <CaseDetail slug="case-calcium"/>}

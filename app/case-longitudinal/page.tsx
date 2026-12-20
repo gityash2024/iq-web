@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { CaseDetail } from '../components/Detail'; export const metadata: Metadata = { title: 'Longitudinal Lesion Tracking with Calibrated Confidence', description: 'A clear longitudinal view of change for clinical review.' }; export default function Page(){return <CaseDetail slug="case-longitudinal"/>}
