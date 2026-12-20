@@ -38,11 +38,11 @@ export const solutions = [
 ] as const;
 
 export const journey = [
-  { number: '01', label: 'ACQUISITION', title: 'A scan arrives from the scanner.', description: 'The moment imaging is done, the study lands in PACS. iQ subscribes to the DICOM listener and picks it up automatically — no manual upload, no extra steps for the technologist.', icon: 'target', image: '/assets/master/story-1.png' },
-  { number: '02', label: 'INFERENCE', title: 'The model looks closely.', description: 'Within seconds, iQ runs detection, segmentation, and classification. It produces structured predictions and — critically — the evidence behind each one: saliency, attention, and bounding regions.', icon: 'image', image: '/assets/master/story-2.png' },
-  { number: '03', label: 'EXPLANATION', title: 'Every output, tied to evidence.', description: 'Findings are bundled with pixel-level saliency overlays, attention weights, and a natural-language justification — in the vocabulary the radiologist already uses every day.', icon: 'layers', image: '/assets/master/story-3.png' },
-  { number: '04', label: 'REVIEW', title: 'The clinician signs off.', description: 'A qualified human reviews, accepts, modifies, or rejects each finding. Every correction is logged. The radiologist holds the pen — the AI just shows its work.', icon: 'user', image: '/assets/master/story-4.png' },
-  { number: '05', label: 'REPORT', title: 'A signed report returns home.', description: 'The final report — with structured findings, citations, and audit chain — is written back to the EHR via HL7 FHIR and to PACS via DICOM SR. Closed loop, end-to-end.', icon: 'file', image: '/assets/master/story-5.png' },
+  { number: '01', label: 'ACQUISITION', title: 'A scan arrives from the scanner.', description: 'The moment imaging is done, the study lands in PACS. iQ subscribes to the DICOM listener and picks it up automatically — no manual upload, no extra steps for the technologist.', icon: 'target', image: '/assets/master/master-operations.jpg' },
+  { number: '02', label: 'INFERENCE', title: 'The model looks closely.', description: 'Within seconds, iQ runs detection, segmentation, and classification. It produces structured predictions and — critically — the evidence behind each one: saliency, attention, and bounding regions.', icon: 'image', image: '/assets/master/master-radiology.jpg' },
+  { number: '03', label: 'EXPLANATION', title: 'Every output, tied to evidence.', description: 'Findings are bundled with pixel-level saliency overlays, attention weights, and a natural-language justification — in the vocabulary the radiologist already uses every day.', icon: 'layers', image: '/assets/master/master-insight-ai.jpg' },
+  { number: '04', label: 'REVIEW', title: 'The clinician signs off.', description: 'A qualified human reviews, accepts, modifies, or rejects each finding. Every correction is logged. The radiologist holds the pen — the AI just shows its work.', icon: 'user', image: '/assets/master/master-portrait.jpg' },
+  { number: '05', label: 'REPORT', title: 'A signed report returns home.', description: 'The final report — with structured findings, citations, and audit chain — is written back to the EHR via HL7 FHIR and to PACS via DICOM SR. Closed loop, end-to-end.', icon: 'file', image: '/assets/master/master-hero.jpg' },
 ] as const;
 
 export const cases = [
