@@ -1,23 +1,135 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from './components/Shell';
-import { Icon } from './components/Icons';
-import { ComplianceGrid, JourneyStory, ProcessGrid, Testimonial } from './components/Visuals';
-import { ClinicalViewer } from './components/ClinicalViewer';
-import { CaseCard, InsightCard, SolutionCard } from './components/Cards';
-import { cases, insights, journey, solutions } from './data/site';
-export const metadata: Metadata = { title: 'AI-Assisted Medical Diagnostics, Built for Clinical Trust', description: 'ImagingIQ runs explainable diagnostic AI across every modality and anatomical region — with evidence visible and clinicians in command.' };
-export default function Home() { return <>
-  <section className="hero hero-v3"><div className="hero-photo" aria-hidden="true" /><div className="hero-grid" aria-hidden="true" /><div className="hero-inner"><div className="hero-status"><span className="live" /> EXPLAINABLE IMAGING AI · CLINICIAN-LED WORKFLOWS <i /> <b>IMAGINGIQ</b></div><div className="hero-v3-stack"><h1>Clinical intelligence for <span>every</span> scan.</h1><p className="hero-lead">ImagingIQ helps radiologists move from image to evidence-backed report with AI that is explainable, auditable, and built around human review.</p><div className="hero-actions"><ButtonLink href="/contact">Request a demo <span>↗</span></ButtonLink><ButtonLink href="/solutions" variant="ghost">Explore the platform</ButtonLink></div><div className="hero-ticker"><div><strong>Brain MRI</strong><span>Current clinical focus</span></div><i /><div><strong>DICOM</strong><span>Structured imaging data</span></div><i /><div><strong>Human-led</strong><span>Review at every step</span></div><i /><div><strong>On-prem</strong><span>VPC or hybrid</span></div></div></div><ClinicalViewer /></div></section>
-  <div className="marquee" aria-hidden="true"><div className="marquee-track"><span><em>Explainable</em></span><i /> <span>Auditable</span><i /> <span><em>Patient-centric</em></span><i /> <span>Clinician-in-the-loop</span><i /> <span><em>Scalable</em></span><i /> <span>Interoperable</span><i /> <span><em>Explainable</em></span><i /> <span>Auditable</span><i /> <span><em>Patient-centric</em></span><i /> <span>Clinician-in-the-loop</span><i /> <span><em>Scalable</em></span><i /> <span>Interoperable</span></div></div>
-  <section className="section story-section"><div className="story-intro"><Eyebrow>The journey</Eyebrow><h2>How a scan becomes <em>a finding.</em></h2><p>Scroll to watch a single study move through the iQ pipeline — from the scanner to a signed report.</p></div><JourneyStory steps={journey} /><p className="story-outro">One pipeline. One philosophy. Every study, traceable end to end.</p></section>
-  <section className="section mission"><div className="mission-grid"><div><SectionHeader eyebrow="Mission & approach" title={<>Ethical, holistic, <em>patient-centric.</em></>} >We treat transparency as a clinical requirement, not a feature. Every model is built to be interpretable in the language of the radiologist — saliency, attention, and natural-language summaries that tie back to the underlying imaging evidence.</SectionHeader><div className="check-list"><div className="check-row"><Icon name="check" /> Saliency & attention overlays on every prediction</div><div className="check-row"><Icon name="check" /> Clinician-in-the-loop sign-off, by default</div><div className="check-row"><Icon name="check" /> Longitudinal tracking with full audit trails</div><div className="check-row"><Icon name="check" /> Deployed on-prem, in-VPC, or hybrid</div></div></div><div className="framed-img mission-photo reveal"><img src="/assets/master/master-operations.jpg" alt="Clinical operations team reviewing medical imaging workflows" loading="lazy" /><span>FIG.01 · CLINICAL REVIEW</span><span>IMAGINGIQ</span></div></div></section>
-  <section className="section solutions-preview"><SectionHeader eyebrow="Solutions" title={<>Built for clinical trust.<br /><em>Designed for production.</em></>} >Six product surfaces, one philosophy: every output is traceable to imaging evidence, every workflow keeps the clinician in command.</SectionHeader><div className="solution-grid">{solutions.map(item => <SolutionCard key={item.number} item={item} />)}</div><div className="scroll-hint">← → or scroll to explore <span>01 / 06</span></div></section>
-  <section className="section metrics-section"><SectionHeader eyebrow="Designed around the clinical workflow" title={<>Built for <em>care teams.</em></>} >A practical foundation for imaging intelligence, with clear handoffs between data, models, clinicians, and existing systems.</SectionHeader><div className="metrics-grid metrics-live"><div className="metric"><strong>Human</strong><span>Review at every step</span><small>Accept, edit, override, and sign off.</small></div><div className="metric"><strong>DICOM</strong><span>PACS · RIS · EHR</span><small>Structured output that fits the workflow.</small></div><div className="metric"><strong>Brain MRI</strong><span>Current clinical focus</span><small>Segmentation, measurements, and reporting.</small></div><div className="metric"><strong>On-prem</strong><span>VPC or hybrid</span><small>Deployment matched to your governance.</small></div></div></section>
-  <section className="section explain-section"><div className="explain-grid"><div className="framed-img reveal"><img src="/assets/master/master-neurology.jpg" alt="Clinician reviewing an AI-assisted brain MRI workflow" loading="lazy" /></div><div className="explain-copy reveal"><Eyebrow tone="pink">Explainability & trust</Eyebrow><h2>How the model <em>explains itself.</em></h2><p>We prioritize interpretable signals and clinically meaningful explanations — so clinicians can validate, correct, and stand behind every insight.</p><p>From saliency and attention visualizations to natural-language summaries, every output is tied to the underlying imaging evidence. Human oversight and clinician-in-the-loop review are central to how we deploy AI — never as a black box.</p><ButtonLink href="/explainable-ai" variant="ghost">Learn more about Explainable AI <span>↗</span></ButtonLink></div></div></section>
-  <section className="section process-section"><SectionHeader eyebrow="From scanner to signed report" title={<>Five steps. <em>One pipeline.</em></>} >The same loop we built the scrollytelling story around — visualized as a quick reference.</SectionHeader><ProcessGrid /></section>
-  <section className="compliance-section"><div className="section"><ComplianceGrid /></div></section>
-  <section className="section"><Testimonial /></section>
-  <section className="section"><SectionHeader eyebrow="Case studies" title={<>How we help <em>healthcare providers.</em></>} >Real-world applications of explainable, patient-centric imaging intelligence.</SectionHeader><div className="case-grid">{cases.slice(0, 3).map(item => <CaseCard key={item.slug} item={item} />)}</div><div className="section-end"><ButtonLink href="/case-studies" variant="ghost">View all case studies <span>↗</span></ButtonLink></div></section>
-  <section className="section insights-section"><div className="section-header-row"><SectionHeader eyebrow="Insights" title={<>Latest from our <em>research notes.</em></>} /><ButtonLink href="/insights" variant="ghost">View all insights <span>↗</span></ButtonLink></div><div className="insight-grid">{insights.slice(0, 3).map(item => <InsightCard key={item.slug} item={item} />)}</div></section>
-  <section className="cta-band"><div className="cta-inner"><div><Eyebrow>Get started</Eyebrow><h2>Ready to explore <em>AI-assisted</em> diagnostics?</h2><p>Talk to our team about reliable, explainable, patient-centric imaging intelligence — built for the clinicians who use it every day.</p></div><div className="cta-actions"><ButtonLink href="/contact">Request a demo</ButtonLink><ButtonLink href="/contact" variant="ghost">Talk to an expert</ButtonLink></div></div></section>
-</>; }
+import { AtlasComparison } from './components/ScanPreview';
+import { ButtonLink, Cta, Eyebrow, SectionHeader } from './components/Elements';
+import { Facts, SolutionLinks, Standards } from './components/Visuals';
+import { Showcase } from './components/Showcase';
+import { StoryGrid } from './components/Cards';
+import { Check, Quote, ArrowUpRight } from 'lucide-react';
+import { cases, insights } from './data/site';
+import './components/opening.css';
+import './components/home.css';
+import { HomepageBanner, ReadingRoomSurfaces, SignalPath } from './components/HomepageVisuals';
+import { CookieBanner, WelcomeBanner } from './components/HomeNotices';
+
+function DemoBand() {
+  return (
+    <section className="wrap demo-band reveal">
+      <div className="demo-band-copy">
+        <Eyebrow>See it in context</Eyebrow>
+        <h2>Bring one study. Leave with a clearer workflow.</h2>
+        <p>
+          Walk through your PACS handoff, review one model output and see exactly where a clinician keeps
+          control.
+        </p>
+        <div className="actions">
+          <ButtonLink href="/contact/">Book a clinical walkthrough</ButtonLink>
+          <ButtonLink href="/case-studies/" variant="secondary">
+            Browse deployments
+          </ButtonLink>
+        </div>
+      </div>
+      <div className="demo-band-notes">
+        {['15 min · workflow mapping', 'One sample study · no PHI', 'A real person follows up'].map(
+          (text) => (
+            <div key={text}>
+              <ArrowUpRight size={17} />
+              {text}
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
+export const metadata = {
+  title: 'Explainable AI for medical imaging',
+  description: 'Trace each finding back to the scan, review the evidence and sign the report.',
+};
+export default function Home() {
+  return (
+    <>
+      <WelcomeBanner />
+      <div className="home-opening">
+        <Showcase />
+        <Facts />
+      </div>
+      <SignalPath />
+      <ReadingRoomSurfaces />
+      <HomepageBanner />
+      <section className="wash" id="platform">
+        <div className="section wrap">
+          <SectionHeader
+            eyebrow="Solutions"
+            title="The imaging platform"
+            href="/solutions/"
+            action="Explore all solutions"
+          />
+          <SolutionLinks />
+        </div>
+      </section>
+      <section className="section wrap pair finding-evidence" id="finding-evidence" aria-labelledby="finding-evidence-title">
+        <AtlasComparison />
+        <div className="finding-copy reveal" data-enter="right">
+          <Eyebrow>Explainable AI</Eyebrow>
+          <h2 id="finding-evidence-title">See what informed a finding</h2>
+          <p>
+            ImagingIQ links each suggestion to its source image for review. Try adjusting the atlas
+            overlay to see how a white matter map lines up with the original MRI.
+          </p>
+          <ul className="checks">
+            {[
+              'Saliency and attention overlays',
+              'Plain-language summaries tied to the scan',
+              'Clinician edits and a traceable review history',
+            ].map((s) => (
+              <li key={s}>
+                <Check />
+                {s}
+              </li>
+            ))}
+          </ul>
+          <ButtonLink variant="secondary" href="/explainable-ai/">
+            Explore explainable AI
+          </ButtonLink>
+        </div>
+      </section>
+      <section className="wrap section no-top" id="connected-systems">
+        <SectionHeader eyebrow="Security and interoperability" title="How ImagingIQ fits your systems" />
+        <Standards />
+      </section>
+      <DemoBand />
+      <section className="wash" id="inside-reading-room" aria-label="Inside the reading room">
+        <div className="section wrap">
+          <SectionHeader
+            eyebrow="Case studies"
+            title="Inside the reading room"
+            action="All case studies"
+            href="/case-studies/"
+          />
+          <StoryGrid illustrated items={cases.slice(0, 3)} />
+          <figure className="reading-quote reveal">
+            <Quote aria-hidden="true" />
+            <blockquote>
+              “It’s the first AI I’ve actually trusted in a reading room. The model points at exactly
+              what it noticed — and shows me what it didn’t. That changes the conversation entirely.”
+            </blockquote>
+            <figcaption><strong>Dr. Madhuri</strong><span>Krsnaa Diagnostics</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section className="section wrap" id="latest-insights">
+        <SectionHeader
+          eyebrow="Insights"
+          title="Latest research notes"
+          action="All insights"
+          href="/insights/"
+        />
+        <StoryGrid illustrated items={insights.slice(0, 3)} />
+      </section>
+      <Cta
+        visual="/studio/home/workflow-visual.webp"
+        visualAlt="Connected medical imaging workflow from scan analysis to clinician sign-off"
+      />
+      <CookieBanner />
+    </>
+  );
+}

@@ -1,6 +1,31 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
-import { InsightCard } from '../components/Cards';
-import { insights } from '../data/site';
-export const metadata: Metadata = { title: 'Insights', description: 'Research notes, deployment patterns, and opinions worth defending.' };
-export default function Insights() { return <><section className="page-hero"><div className="section"><Eyebrow>Insights</Eyebrow><h1>Research notes, deployment patterns, and <em>opinions worth defending.</em></h1><p>Long-form writing from the team on explainability, responsible AI, MLOps, and the everyday operational reality of running clinical models.</p></div></section><section className="section"><div className="topic-bar"><span>Topics</span><button className="topic-active">All</button><button>Explainable AI</button><button>Responsible AI</button><button>Workflow</button><button>MLOps</button><button>Interoperability</button></div><SectionHeader eyebrow="Featured · Explainable AI" title={<>What Explainable AI <em>Means</em> in Medical Imaging — and Why It Matters</>} >Three things every radiology team should demand from an “explainable” model — and how to tell when the answer is theater.</SectionHeader><div className="insight-grid insight-grid-wide">{insights.map(item => <InsightCard key={item.slug} item={item} />)}</div></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Stay in the loop</Eyebrow><h2>Get the next note <em>in your inbox.</em></h2><p>Monthly research notes from the team — no marketing automation, no sales sequences.</p></div><ButtonLink href="/contact">Subscribe</ButtonLink></div></section></>; }
+import { Crumb } from '../components/Elements';
+import { Library } from '../components/Library';
+import { NewsletterForm } from '../components/Forms';
+export const metadata = {
+  title: 'Insights',
+  description: 'Research notes on explainability, responsible AI and clinical workflows.',
+};
+export default function Insights() {
+  return (
+    <>
+      <div className="wrap">
+        <Crumb title="Insights" />
+        <div className="index-heading">
+          <h1>Insights</h1>
+          <p>
+            Research notes and practical guides on explainable AI, responsible deployment and everyday
+            clinical work.
+          </p>
+        </div>
+        <Library />
+      </div>
+      <section className="wrap call">
+        <div>
+          <h2>Monthly research notes</h2>
+          <p>Get the next article in your inbox.</p>
+        </div>
+        <NewsletterForm />
+      </section>
+    </>
+  );
+}

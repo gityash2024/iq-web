@@ -1,46 +1,131 @@
 'use client';
-
 import Image from 'next/image';
-import { useState } from 'react';
-
+import { useEffect, useRef, useState } from 'react';
+import { ScanLine, RotateCcw, MoveHorizontal } from 'lucide-react';
+const planes = ['Axial', 'Coronal', 'Orbit'] as const;
 export function ClinicalViewer() {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [plane, setPlane] = useState<(typeof planes)[number]>('Axial');
+  const [frame, setFrame] = useState(17);
+  const atlas = useRef<HTMLDivElement>(null);
+  const [states, setStates] = useState<Record<string, 'ready' | 'failed'>>({});
+  useEffect(() => {
+    // The browser may have already fired load before hydration, especially on a return visit.
+    let active = true;
+    atlas.current?.querySelectorAll('img').forEach((img, index) => {
+      function update(state: 'ready' | 'failed') {
+        if (active) setStates((current) => ({ ...current, [planes[index]]: state }));
+      }
+      img.decode().then(
+        () => update('ready'),
+        () => update('failed'),
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  const drag = useRef({ x: 0, index: 0 });
+  const orbit = plane === 'Orbit';
+  const label = orbit ? frame * 10 + '°' : 'Slice ' + (frame + 1) + ' / 36';
+  function change(next: number) {
+    setFrame(orbit ? ((next % 36) + 36) % 36 : Math.max(0, Math.min(35, next)));
+  }
+  function reset(view = plane) {
+    setPlane(view);
+    setFrame(view === 'Orbit' ? 0 : 17);
+  }
   return (
-    <div
-      className="clinical-viewer"
-      onPointerMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
-        const y = ((event.clientY - rect.top) / rect.height - 0.5) * -8;
-        setTilt({ x, y });
-      }}
-      onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-      aria-label="Interactive clinical evidence preview"
-    >
-      <div className="clinical-viewer-stage" style={{ transform: `rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)` }}>
-        <div className="clinical-viewer-photo">
-          <Image src="/assets/master/master-radiology.jpg" alt="Radiologist reviewing medical imaging" fill priority sizes="(max-width: 900px) 92vw, 48vw" />
-          <div className="viewer-scanline" />
-          <span className="viewer-corner viewer-corner-tl" />
-          <span className="viewer-corner viewer-corner-tr" />
-          <span className="viewer-corner viewer-corner-bl" />
-          <span className="viewer-corner viewer-corner-br" />
-          <span className="viewer-label viewer-label-study">STUDY 2407-A · BRAIN MRI</span>
-          <span className="viewer-label viewer-label-review">CLINICIAN REVIEW</span>
-        </div>
-        <div className="clinical-viewer-card clinical-viewer-card-top">
-          <span className="viewer-card-kicker">EVIDENCE LINKED</span>
-          <strong>Right frontal lesion</strong>
-          <span className="viewer-card-meta">Segmentation · T1 + FLAIR</span>
-        </div>
-        <div className="clinical-viewer-card clinical-viewer-card-bottom">
-          <span className="viewer-card-kicker">REVIEW STATUS</span>
-          <strong><i /> Awaiting sign-off</strong>
-          <span className="viewer-card-meta">Accept · edit · override</span>
-        </div>
+    <div className="viewer">
+      <div className="viewer-title">
+        <ScanLine size={18} />
+        Brain MRI <small>T1 · Reference atlas</small>
+        <button className="plain" aria-label="Reset view" onClick={() => reset()}>
+          <RotateCcw size={16} />
+        </button>
       </div>
-      <div className="viewer-rail" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div>
-      <p className="viewer-hint"><span>↔</span> Move across the evidence view</p>
+      <div
+        className="slice"
+        tabIndex={0}
+        role="slider"
+        aria-label="Drag to explore MRI"
+        aria-valuetext={label}
+        aria-valuemin={0}
+        aria-valuemax={35}
+        aria-valuenow={frame}
+        onPointerDown={(e) => {
+          drag.current = { x: e.clientX, index: frame };
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId))
+            change(
+              drag.current.index +
+                Math.round(((e.clientX - drag.current.x) / e.currentTarget.clientWidth) * 45),
+            );
+        }}
+        onKeyDown={(e) => {
+          if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) {
+            e.preventDefault();
+            change(
+              e.key === 'Home'
+                ? 0
+                : e.key === 'End'
+                  ? 35
+                  : frame + (['ArrowLeft', 'ArrowDown'].includes(e.key) ? -1 : 1),
+            );
+          }
+        }}
+      >
+        <div className="atlas" ref={atlas} aria-hidden="true">
+          {planes.map((v) => (
+            <Image
+              width={1392}
+              height={1392}
+              loading="eager"
+              key={v}
+              alt=""
+              draggable={false}
+              src={'/studio/' + v.toLowerCase() + '.webp'}
+              style={{
+                visibility: v === plane ? 'visible' : 'hidden',
+                left: -100 * (frame % 6) + '%',
+                top: -100 * Math.floor(frame / 6) + '%',
+              }}
+            />
+          ))}
+        </div>
+        {states[plane] !== 'ready' && (
+          <div className="atlas-status" role="status">
+            {states[plane] === 'failed' ? 'Atlas unavailable' : 'Loading atlas…'}
+          </div>
+        )}
+        <small>{label}</small>
+        <span>
+          <MoveHorizontal size={16} />
+          Drag to {orbit ? 'rotate' : 'explore'}
+        </span>
+      </div>
+      <div className="viewer-tabs">
+        {planes.map((v) => (
+          <button key={v} aria-pressed={v === plane} onClick={() => reset(v)}>
+            {v}
+          </button>
+        ))}
+        <input
+          type="range"
+          min="0"
+          max="35"
+          value={frame}
+          aria-label="MRI frame"
+          onChange={(e) => change(+e.target.value)}
+        />
+      </div>
+      <div className="viewer-source">
+        <a href="/studio/atlas-license.txt" target="_blank" rel="noreferrer">
+          MNI ICBM152 atlas
+        </a>{' '}
+        · Educational illustration
+      </div>
     </div>
   );
 }

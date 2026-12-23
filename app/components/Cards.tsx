@@ -1,7 +1,69 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { Icon, IconName } from './Icons';
-import { cases, insights, solutions } from '../data/site';
-
-export function SolutionCard({ item }: { item: typeof solutions[number] }) { return <article className="solution-card reveal"><div className="card-top"><span className="card-number">{item.number}</span><span className="card-tag">{item.tag}</span><span className="icon-chip"><Icon name={item.icon as IconName} size={19} /></span></div><h3>{item.cardTitle}</h3><p>{item.description}</p><ul className="card-bullets">{item.bullets.slice(0, 2).map(bullet => <li key={bullet}>{bullet}</li>)}</ul><Link className="text-link" href="/solutions">Explore surface</Link></article>; }
-export function CaseCard({ item, featured = false }: { item: typeof cases[number]; featured?: boolean }) { return <Link className={`case-card ${featured ? 'case-featured' : ''}`} href={`/${item.slug}`}><div className="case-image" style={{ backgroundImage: `url(${item.image})` }}><span className="case-category">{item.category}</span><span className="case-metric">{item.metric}<small>{item.metricLabel}</small></span></div><div className="case-copy"><div className="case-meta">{item.modality} <span>·</span> {item.read}</div><h3>{item.title}</h3><p>{item.description}</p><span className="text-link">Read case study</span></div></Link>; }
-export function InsightCard({ item, featured = false }: { item: typeof insights[number]; featured?: boolean }) { return <Link className={`insight-card ${featured ? 'insight-featured' : ''}`} href={`/${item.slug}`}><div className="insight-image" style={{ backgroundImage: `url(${item.image})` }}><span className="case-category">{item.category}</span></div><div className="insight-copy"><div className="insight-meta">{item.read} <span>·</span> {item.date}</div><h3>{item.title}</h3><p>{item.description}</p><span className="text-link">Read note</span></div></Link>; }
+import { ArrowUpRight, Clock3, ArrowRight } from 'lucide-react';
+import { cases, insights } from '../data/site';
+import { Artwork, type Motif } from './Artwork';
+export type Story = (typeof cases)[number] | (typeof insights)[number];
+const motifs: Record<Story['slug'], Motif> = {
+  'case-radiology-triage': 'triage',
+  'case-clinician-loop': 'sign',
+  'case-multi-site': 'network',
+  'case-longitudinal': 'tracking',
+  'case-calcium': 'pulse',
+  'case-drift': 'monitoring',
+  'insight-explainable-ai': 'explain',
+  'insight-trust-feature': 'trust',
+  'insight-human-oversight': 'oversight',
+  'insight-drift-monitoring': 'drift',
+  'insight-dicom-sr': 'dicom',
+  'insight-saliency-attention': 'compare',
+};
+export function StoryArt({ item }: { item: Story }) {
+  return <Artwork motif={motifs[item.slug]} />;
+}
+export function StoryMeta({ item }: { item: Story }) {
+  return (
+    <div className="story-meta">
+      <b>{item.category}</b>
+      <span>{'modality' in item ? item.modality : item.date}</span>
+      <span>
+        <Clock3 size={14} />
+        {item.read.toLowerCase()}
+      </span>
+    </div>
+  );
+}
+export function StoryCard({ item, featured = false, cover }: { item: Story; featured?: boolean; cover?: string }) {
+  const isCase = 'metric' in item;
+  return (
+    <Link className={featured ? 'feature' : 'tile'} href={'/' + item.slug + '/'}>
+      <div className="tile-art">
+        {cover ? <Image className="story-cover" src={cover} width={506} height={504} alt="" /> : <StoryArt item={item} />}
+      </div>
+      <div className="tile-copy">
+        {isCase && (
+          <div className="result">
+            <strong>{item.metric}</strong>
+            {item.metricLabel}
+          </div>
+        )}
+        {featured && <div className="featured-label">Featured {isCase ? 'case study' : 'article'}</div>}
+        <StoryMeta item={item} />
+        {featured ? <h2>{item.title}</h2> : <h3>{item.title}</h3>}
+        <p>{item.description}</p>
+        <span className="more">
+          {isCase ? 'Read case study' : 'Read article'} {featured ? <ArrowRight /> : <ArrowUpRight />}
+        </span>
+      </div>
+    </Link>
+  );
+}
+export function StoryGrid({ items, illustrated = false }: { items: readonly Story[]; illustrated?: boolean }) {
+  return (
+    <div className="tiles">
+      {items.map((item) => (
+        <StoryCard item={item} key={item.slug} cover={illustrated ? '/studio/home/' + item.slug + '.webp' : undefined} />
+      ))}
+    </div>
+  );
+}

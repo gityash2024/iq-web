@@ -1,7 +1,141 @@
-import { ButtonLink, Eyebrow, SectionHeader } from './Shell';
-import { CaseCard, InsightCard } from './Cards';
+import { Crumb, SectionHeader, ButtonLink } from './Elements';
+import { Story, StoryArt, StoryGrid, StoryMeta } from './Cards';
 import { cases, insights } from '../data/site';
-import { DemoForm } from './Forms';
-export function CaseDetail({ slug }: { slug: string }) { const item = cases.find(c => c.slug === slug)!; const related = cases.filter(c => c.slug !== slug).slice(0, 2); return <><section className="detail-hero"><div className="detail-hero-image" style={{ backgroundImage: `url(${item.image})` }} /><div className="section detail-hero-copy"><div className="breadcrumbs">Home <span>/</span> Case Studies <span>/</span> {item.category}</div><Eyebrow>{item.category} · {item.modality} · {item.read}</Eyebrow><h1>{item.hero}</h1><p>{item.intro}</p></div></section><section className="section detail-layout"><article className="detail-article"><div className="detail-stat-grid"><div><strong>{item.metric}</strong><span>{item.metricLabel}</span><small>{item.outcome.split('.')[0]}.</small></div><div><strong>{item.category === 'RADIOLOGY' ? '94.2%' : item.category === 'NEUROLOGY' ? '0' : item.category === 'OPERATIONS' ? '1' : item.category === 'MLOPS' ? '0.94' : '3M+'}</strong><span>{item.category === 'RADIOLOGY' ? 'Sensitivity' : item.category === 'NEUROLOGY' ? 'Auto-accepts' : item.category === 'OPERATIONS' ? 'Standard SLA' : item.category === 'MLOPS' ? 'F1 in prod' : 'Studies / yr'}</span><small>{item.category === 'RADIOLOGY' ? '+7.1 pts vs. internal baseline at week 12.' : 'Every workflow is reviewable by design.'}</small></div><div><strong>{item.category === 'RADIOLOGY' ? '91%' : item.category === 'NEUROLOGY' ? '1.84s' : item.category === 'OPERATIONS' ? '99.97%' : item.category === 'CARDIOLOGY' ? '1.84s' : '12 wks'}</strong><span>{item.category === 'RADIOLOGY' ? 'Acceptance' : item.category === 'NEUROLOGY' ? 'Inference latency' : item.category === 'OPERATIONS' ? 'Uptime' : item.category === 'CARDIOLOGY' ? 'Median latency' : 'To production'}</span><small>{item.category === 'RADIOLOGY' ? 'Clinician acceptance at week 12.' : 'Measured in production workflows.'}</small></div></div><h2>The challenge</h2><p>{item.challenge}</p><h2>The approach</h2><p>{item.approach}</p><ul className="detail-bullets">{item.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul><blockquote>{item.quote}<cite>{item.quoteBy}</cite></blockquote><h2>The outcome</h2><p>{item.outcome}</p></article><aside className="article-aside"><span className="case-category">AT A GLANCE</span>{item.atGlance.map(row => <div className="glance-row" key={row[0]}><span>{row[0]}</span><strong>{row[1]}</strong></div>)}<div className="aside-cta"><Eyebrow>Talk to us</Eyebrow><h3>Want to discuss this in your context?</h3><ButtonLink href="/contact">Request a demo</ButtonLink></div></aside></section><section className="section"><SectionHeader eyebrow="Related" title={<>More to <em>read.</em></>} /><div className="case-grid">{related.map(c => <CaseCard key={c.slug} item={c} />)}</div></section></>; }
-export function InsightDetail({ slug }: { slug: string }) { const item = insights.find(i => i.slug === slug)!; const related = insights.filter(i => i.slug !== slug).slice(0, 3); return <><section className="detail-hero"><div className="detail-hero-image" style={{ backgroundImage: `url(${item.image})` }} /><div className="section detail-hero-copy"><div className="breadcrumbs">Home <span>/</span> Insights <span>/</span> {item.category}</div><Eyebrow>{item.category} · {item.read}</Eyebrow><h1>{item.title}</h1><p>{item.description}</p><div className="detail-byline">{item.date} · {item.by}</div></div></section><section className="section detail-layout"><article className="detail-article"><h2>Beyond the buzzword</h2><p>Explainability is useful when it changes the quality of a decision. In medical imaging, that means connecting model output to the evidence a clinician can inspect, question, and carry into a signed report.</p><h2>Three signals we ship</h2><p>Saliency overlays show where the model found signal. Attention weights show how focus moved through the study. Natural-language summaries give the team a concise, reviewable explanation in familiar clinical language.</p><h2>The operating pattern</h2><p>Trust is built through repetition. A useful system makes the evidence visible, keeps the clinician in the loop, and records what happened when the output met a human reviewer.</p><h2>What to ask next</h2><p>Ask where the evidence lives, what happens when a clinician disagrees, and how the deployment team sees drift. Those answers reveal whether explainability is a working practice or a label.</p></article><aside className="article-aside"><span className="case-category">IN THIS NOTE</span><h3>Evidence should travel with the prediction.</h3><p>Read the operating pattern in context, then bring your question to the team.</p><ButtonLink href="/contact" variant="ghost">Talk to an expert</ButtonLink></aside></section><section className="section"><SectionHeader eyebrow="More to read" title={<>Continue the <em>conversation.</em></>} /><div className="insight-grid">{related.map(i => <InsightCard key={i.slug} item={i} />)}</div></section></>; }
-export function ContactPanel() { return <section className="section"><div className="form-wrap"><div><Eyebrow>Talk to us</Eyebrow><h2>Let&apos;s make the next scan <em>more useful.</em></h2><p style={{marginTop:20}}>Share a few details and we&apos;ll come back within two business days. No sales sequences, no marketing automation — a real person reads every note.</p><div className="direct-channels"><a href="mailto:hello@imagingiq.ai"><span>Email</span><strong>hello@imagingiq.ai</strong></a><a href="tel:+919876543210"><span>Phone</span><strong>+91 98765 43210</strong></a><a href="mailto:sales@imagingiq.ai"><span>Sales</span><strong>sales@imagingiq.ai</strong></a><a href="mailto:press@imagingiq.ai"><span>Press</span><strong>press@imagingiq.ai</strong></a></div></div><div className="form-card"><DemoForm /></div></div></section>; }
+import { notes } from '../data/notes';
+import { Check, Quote, ArrowDownRight } from 'lucide-react';
+import { Share } from './Share';
+function Cover({ item }: { item: Story }) {
+  const clinical = 'metric' in item;
+  return (
+    <div className="wrap">
+      <Crumb
+        group={clinical ? ['Case studies', '/case-studies/'] : ['Insights', '/insights/']}
+        title={item.category}
+      />
+      <div className="pair cover">
+        <div>
+          <StoryMeta item={item} />
+          <h1>{clinical ? item.hero : item.title}</h1>
+          <p>{clinical ? item.intro : item.description}</p>
+          <div className="byline">
+            {clinical ? item.title : item.by}
+            <Share title={item.title} />
+          </div>
+        </div>
+        <StoryArt item={item} />
+      </div>
+    </div>
+  );
+}
+export function CaseDetail({ slug }: { slug: string }) {
+  const item = cases.find((c) => c.slug === slug)!;
+  return (
+    <>
+      <Cover item={item} />
+      <div className="wrap summary-strip">
+        <div>
+          <strong>{item.metric}</strong>
+          <span>{item.metricLabel}</span>
+        </div>
+        {item.atGlance.map(([k, v]) => (
+          <div key={k}>
+            <strong>{v}</strong>
+            <span>{k}</span>
+          </div>
+        ))}
+      </div>
+      <div className="wrap reading">
+        <aside>
+          <b>In this study</b>
+          {['Challenge', 'Approach', 'Outcome'].map((l, i) => (
+            <a key={l} href={'#part-' + i}>
+              {l}
+              <ArrowDownRight />
+            </a>
+          ))}
+          <ButtonLink href="/contact/">Request a demo</ButtonLink>
+        </aside>
+        <article className="article-copy">
+          <section id="part-0">
+            <h2>The challenge</h2>
+            <p>{item.challenge}</p>
+          </section>
+          <section id="part-1">
+            <h2>The approach</h2>
+            <p>{item.approach}</p>
+            <ul className="checks">
+              {item.highlights.map((h) => (
+                <li key={h}>
+                  <Check />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <blockquote className="quote">
+            <Quote />
+            <div>
+              “{item.quote}”<cite>{item.quoteBy}</cite>
+            </div>
+          </blockquote>
+          <section id="part-2">
+            <h2>The outcome</h2>
+            <p>{item.outcome}</p>
+          </section>
+        </article>
+      </div>
+      <section className="wash">
+        <div className="section wrap">
+          <SectionHeader
+            eyebrow="Related work"
+            title="More case studies"
+            href="/case-studies/"
+            action="View all"
+          />
+          <StoryGrid items={cases.filter((c) => c !== item).slice(0, 3)} />
+        </div>
+      </section>
+    </>
+  );
+}
+export function InsightDetail({ slug }: { slug: string }) {
+  const item = insights.find((c) => c.slug === slug)!;
+  return (
+    <>
+      <Cover item={item} />
+      <div className="wrap reading">
+        <aside>
+          <b>In this article</b>
+          {notes[slug].map(([h], i) => (
+            <a key={h} href={'#part-' + i}>
+              {h}
+              <ArrowDownRight />
+            </a>
+          ))}
+          <ButtonLink href="/contact/" variant="secondary">
+            Talk to an expert
+          </ButtonLink>
+        </aside>
+        <article className="article-copy">
+          {notes[slug].map(([h, p], i) => (
+            <section key={h} id={'part-' + i}>
+              <h2>{h}</h2>
+              <p>{p}</p>
+            </section>
+          ))}
+        </article>
+      </div>
+      <section className="wash">
+        <div className="section wrap">
+          <SectionHeader
+            eyebrow="Insights"
+            title="Continue reading"
+            href="/insights/"
+            action="View all"
+          />
+          <StoryGrid items={insights.filter((c) => c !== item).slice(0, 3)} />
+        </div>
+      </section>
+    </>
+  );
+}

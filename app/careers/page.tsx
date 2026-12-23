@@ -1,6 +1,107 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
-import { benefits, jobs } from '../data/site';
+import { Artwork } from '../components/Artwork';
+import { ButtonLink, Intro, SectionHeader, Cta, Eyebrow } from '../components/Elements';
+import { Openings } from '../components/Openings';
 import { CareerForm } from '../components/Forms';
-export const metadata: Metadata = { title: 'Careers', description: 'Help us build clinical AI that clinicians actually trust.' };
-export default function Careers() { return <><section className="page-hero page-hero-image"><div className="page-hero-art careers-art" /><div className="section"><Eyebrow>Careers</Eyebrow><h1>Help us build clinical AI that <em>clinicians actually trust.</em></h1><p>We&apos;re a small team that ships carefully and deploys deliberately. If responsible AI in healthcare is the problem you want to spend years on — we&apos;d love to meet you.</p><div className="page-actions"><ButtonLink href="#open-roles">See open roles <span>↘</span></ButtonLink><ButtonLink href="/team" variant="ghost">Meet the team</ButtonLink></div></div></section><section className="section careers-snapshot"><SectionHeader eyebrow="Snapshot" title={<>Working at <em>ImagingIQ.</em></>} /><div className="metrics-grid"><div className="metric"><strong>15</strong><span>Team size</span><small>Across product, ML, ops, and clinical advisors.</small></div><div className="metric"><strong>70<sup>%</sup></strong><span>Remote friendly</span><small>We meet quarterly in Gurugram.</small></div><div className="metric"><strong>2<sup>wks</sup></strong><span>Ship cadence</span><small>Production releases every two weeks.</small></div><div className="metric"><strong>Series A</strong><span>Funding</span><small>Backed by health-tech investors.</small></div></div></section><section className="section"><SectionHeader eyebrow="Benefits" title={<>What you <em>actually get.</em></>} /><div className="benefit-grid">{benefits.map(([title, body]) => <article className="benefit-card reveal" key={title}><h3>{title}</h3><p>{body}</p></article>)}</div></section><section id="open-roles" className="section"><div className="section-header-row"><SectionHeader eyebrow="Open roles · 6 positions" title={<>Currently <em>hiring.</em></>} /><div className="role-filter"><button className="topic-active">All</button><button>Engineering</button><button>ML / Research</button><button>Clinical</button><button>Design</button><button>Operations</button></div></div><div className="jobs-list">{jobs.map(job => <article className="job-card reveal" key={job.title}><div><span className="job-team">{job.team}</span><h3>{job.title}</h3><p>{job.body}</p><div className="job-meta"><span>{job.location}</span><span>{job.type}</span><strong>{job.pay}</strong></div></div><a className="button button-ghost" href={`mailto:careers@imagingiq.ai?subject=${encodeURIComponent(`Application — ${job.title}`)}`}>Apply <span>↗</span></a></article>)}</div></section><section className="section process-section"><SectionHeader eyebrow="Interview process" title={<>What to <em>expect.</em></>} >Four steps, typically wrapping in 2–3 weeks. We respect your time and we tell you where you stand at every gate.</SectionHeader><div className="interview-grid">{[['01','Intro call · 30 min','A warm conversation. What you are working on, what you would want to work on, mutual fit.'],['02','Take-home · paid','A small, real problem from our backlog. We pay for your time and use your work as a discussion ground.'],['03','Deep dive · 2 sessions','Two 60-min sessions: one on your domain, one on collaboration and judgement.'],['04','Offer · within 5 days','We come back fast with a clear offer — comp band, equity, and your hiring manager’s read.']].map(item => <article key={item[0]}><span>STEP {item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div></section><section className="section application-section"><div className="form-wrap"><div><Eyebrow>Apply or say hello</Eyebrow><h2>Send us a <em>note.</em></h2><p style={{marginTop:20}}>Even if a specific role is not open, we keep notes. If your interests overlap with what we are building, we will be in touch.</p><ul className="application-promises"><li>We reply to every applicant.</li><li>Take-home stages are always paid.</li><li>We don&apos;t ghost. We say no clearly.</li></ul></div><div className="form-card"><CareerForm /></div></div></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Stay in the loop</Eyebrow><h2>Not the right time?</h2><p>Subscribe to our research notes and we&apos;ll mention new openings there.</p></div><ButtonLink href="/insights">See insights</ButtonLink></div></section></>; }
+import { benefits, jobs, team } from '../data/site';
+import { HeartPulse, Clock, BookOpen, ChartLine, TreePalm, Stethoscope } from 'lucide-react';
+export const metadata = {
+  title: 'Careers',
+  description: 'Join ImagingIQ in building AI for the reading room.',
+};
+const icons = [HeartPulse, Clock, BookOpen, ChartLine, TreePalm, Stethoscope];
+const process = [
+  ['Intro call', '30 minutes to talk through your interests and the role.'],
+  ['Paid take-home', 'A small problem from our backlog that we can discuss together.'],
+  ['Deep dive', 'Two hour-long sessions on your craft and collaboration.'],
+  ['Offer', 'We share a decision, compensation and feedback within five days.'],
+];
+export default function Careers() {
+  return (
+    <>
+      <Intro
+        label="Careers"
+        title="Build tools for the reading room"
+        description="Work with clinicians to make AI findings easier to check. Our team works remotely and meets in Gurugram each quarter."
+        art={<Artwork motif="oversight" alt="Connections between AI analysis and human review" />}
+      >
+        <ButtonLink href="#open-roles">View {jobs.length} openings</ButtonLink>
+        <ButtonLink variant="secondary" href="/team/">
+          Meet the team
+        </ButtonLink>
+      </Intro>
+      <div className="facts">
+        <div className="wrap">
+          {[
+            [String(team.length), 'Team members'],
+            ['70%', 'Remote friendly'],
+            ['2 weeks', 'Release cadence'],
+            ['Series A', 'Funding'],
+          ].map(([n, l]) => (
+            <div key={l}>
+              <div>
+                <strong>{n}</strong>
+                <span>{l}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <section id="open-roles" className="section wrap">
+        <SectionHeader eyebrow="Join us" title="Open roles" />
+        <Openings />
+      </section>
+      <section className="wash">
+        <div className="wrap section">
+          <SectionHeader eyebrow="Benefits" title="Working at ImagingIQ">
+            We release every two weeks. Clinician shadowing gives everyone a chance to understand how
+            those updates affect the people reading scans.
+          </SectionHeader>
+          <div className="benefits">
+            {benefits.map(([title, p], i) => {
+              const I = icons[i];
+              return (
+                <article className="benefit" key={title}>
+                  <I />
+                  <h3>{title}</h3>
+                  <p>{p}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      <section className="wrap section">
+        <SectionHeader eyebrow="Interviews" title="What to expect">
+          The interview process typically takes two to three weeks.
+        </SectionHeader>
+        <div className="steps">
+          {process.map(([h, p], i) => (
+            <article className="reveal" key={h}>
+              <strong>0{i + 1}</strong>
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="wrap pair form-section no-top">
+        <div>
+          <Eyebrow>Apply or say hello</Eyebrow>
+          <h2>Send us a note</h2>
+          <p>
+            Tell us about the kind of work you want to do. We welcome open applications and reply to
+            every applicant.
+          </p>
+          <Artwork motif="research" alt="Reference brain scan and model connections" />
+        </div>
+        <CareerForm />
+      </section>
+      <Cta
+        title="Stay in the loop"
+        body="Explore the latest research notes from our team."
+        href="/insights/"
+        action="Read insights"
+      />
+    </>
+  );
+}

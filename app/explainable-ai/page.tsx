@@ -1,7 +1,65 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
-import { Pipeline, ScanPanel } from '../components/Visuals';
-import { journey } from '../data/site';
-export const metadata: Metadata = { title: 'Explainable AI', description: 'Every prediction tied to the evidence.' };
-const pillars = [['01','Saliency overlays','Pixel-level heatmaps show exactly which regions of the image drove a prediction. No black-box decisions.'],['02','Attention weights','Region-level importance scores reveal what the model considered — and what it dismissed — at every layer.'],['03','Natural-language summaries',"Clinical justification rendered in the radiologist's own vocabulary — citing the visual evidence behind each call."],['04','Calibrated confidence','Per-finding probabilities calibrated against ground-truth labels — not just softmax noise.']];
-export default function ExplainableAI() { return <><section className="page-hero"><div className="section"><Eyebrow>Explainable AI</Eyebrow><h1>Every prediction, <em>tied to the evidence.</em></h1><p>We treat transparency as a clinical requirement, not a feature. Every output is interpretable, auditable, and accountable to a human clinician.</p><div className="page-actions"><ButtonLink href="/contact">See it in a demo <span>↗</span></ButtonLink><ButtonLink href="/solutions" variant="ghost">Explore solutions</ButtonLink></div></div></section><section className="section"><SectionHeader eyebrow="The full stack" title={<>Four pillars of <em>explainable</em> diagnostic AI.</>} /><div className="pillar-grid">{pillars.map(([number,title,body]) => <article key={number} className="pillar-card reveal"><span>PILLAR</span><strong>{number}</strong><h3>{title}</h3><p>{body}</p></article>)}</div></section><section className="section explain-section"><div className="explain-grid"><div className="explain-copy"><Eyebrow tone="pink">Clinician-in-the-loop</Eyebrow><h2>The radiologist <em>holds the pen.</em></h2><p>Every AI finding is presented as a draft — never a verdict. Clinicians accept, modify, or dismiss each prediction. Every correction is logged. Every sign-off is attributed.</p><p>This is how the pipeline is wired. There is no auto-accept mode and no trust-the-AI toggle. Production studies require human sign-off by default.</p><ButtonLink href="/case-clinician-loop" variant="ghost">See the workflow <span>↗</span></ButtonLink></div><ScanPanel /></div></section><section className="section process-section"><SectionHeader eyebrow="Clinician-in-the-loop pipeline" title={<>Five steps. <em>One pipeline.</em></>} >From scan completion to signed report, with full evidence at every step.</SectionHeader><Pipeline steps={journey as any} /></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Talk to us</Eyebrow><h2>See the full explainability <em>stack</em> in action.</h2><p>We&apos;ll walk you through saliency, attention, calibration, and the review loop end-to-end.</p></div><ButtonLink href="/contact">Request a demo</ButtonLink></div></section></>; }
+import { Artwork } from '../components/Artwork';
+import { ButtonLink, Intro, Cta, SectionHeader, Eyebrow } from '../components/Elements';
+import { ClinicalViewer } from '../components/ClinicalViewer';
+import { JourneyStory } from '../components/Showcase';
+import { ScanSearch, Focus, NotebookText, ChartNoAxesCombined } from 'lucide-react';
+export const metadata = {
+  title: 'Explainable AI',
+  description: 'Explore evidence, calibration and clinician review.',
+};
+const signals = [
+  ['Saliency overlays', 'See which regions are associated with a model prediction.', ScanSearch],
+  ['Attention weights', 'Explore how the model distributes attention across the image.', Focus],
+  ['Clinical summaries', 'Follow the references from the draft back to the scan.', NotebookText],
+  ['Calibrated confidence', 'Compare model probabilities against reviewed labels.', ChartNoAxesCombined],
+] as const;
+export default function Explainable() {
+  return (
+    <>
+      <Intro
+        label="Explainable AI"
+        title="Trace a finding to the scan"
+        description="Explore the MRI atlas by dragging across a slice. Switch planes to see how a different view changes the context for review."
+        art={<ClinicalViewer />}
+      >
+        <ButtonLink href="/contact/">Request a demo</ButtonLink>
+        <ButtonLink variant="secondary" href="/solutions/">
+          Explore solutions
+        </ButtonLink>
+      </Intro>
+      <section className="wrap section">
+        <SectionHeader eyebrow="Evidence" title="Four ways to inspect a suggestion" />
+        <div className="steps">
+          {signals.map(([h, p, I]) => (
+            <article className="reveal" key={h}>
+              <I />
+              <h3>{h}</h3>
+              <p>{p}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="wash">
+        <div className="wrap section pair">
+          <Artwork motif="sign" alt="Illustration of a reviewed MRI" />
+          <div>
+            <Eyebrow>Human oversight</Eyebrow>
+            <h2>Every finding starts as a draft</h2>
+            <p>
+              Radiologists accept, modify or dismiss suggestions. Every correction is logged and each
+              signed report records who reviewed it.
+            </p>
+            <ButtonLink href="/case-clinician-loop/" variant="secondary">
+              View the case study
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+      <section className="section wrap">
+        <SectionHeader eyebrow="Workflow" title="How a study moves through review" />
+        <JourneyStory />
+      </section>
+      <Cta />
+    </>
+  );
+}

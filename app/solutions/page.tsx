@@ -1,6 +1,45 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
-import { SolutionSurface } from '../components/Visuals';
+import { ButtonLink, Intro, Cta } from '../components/Elements';
+import { Workspace } from '../components/Workspace';
+import { Modules } from '../components/Modules';
 import { solutions } from '../data/site';
-export const metadata: Metadata = { title: 'Solutions', description: 'Production-grade imaging AI built around the clinician.' };
-export default function Solutions() { return <><section className="page-hero page-hero-image"><div className="page-hero-art" /><div className="section"><Eyebrow>Solutions</Eyebrow><h1>Production-grade imaging AI, <em>built around the clinician.</em></h1><p>Six modular product surfaces — deployed independently or as a connected suite. Every output is auditable, every workflow keeps a human firmly in command.</p><div className="page-actions"><ButtonLink href="/contact">Talk to an architect <span>↗</span></ButtonLink><ButtonLink href="/explainable-ai" variant="ghost">See explainability</ButtonLink></div></div></section><section className="section platform-intro"><div className="intro-rule"><span>THE FULL PLATFORM</span><span>01 — 06</span></div><SectionHeader eyebrow="Product surfaces" title={<>Six surfaces. <em>One philosophy.</em></>} >Explore the capabilities teams use to move from scan to signed report with more confidence.</SectionHeader><div className="surface-list">{solutions.map((item, index) => <SolutionSurface item={item} index={index} key={item.number} />)}</div></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Get started</Eyebrow><h2>Ready to <em>integrate</em> with your stack?</h2><p>Our team will walk you through PACS and EHR integration patterns specific to your environment.</p></div><div className="cta-actions"><ButtonLink href="/contact">Talk to an architect</ButtonLink><ButtonLink href="/case-studies" variant="ghost">See case studies</ButtonLink></div></div></section></>; }
+import { productIcons } from '../components/Visuals';
+import { ArrowDownRight } from 'lucide-react';
+export const metadata = {
+  title: 'Solutions',
+  description: 'Imaging intelligence, triage, reporting and integration.',
+};
+export default function Solutions() {
+  return (
+    <>
+      <Intro
+        label="Solutions"
+        title="One connected imaging workflow"
+        description="Choose the tools your reading room needs, from analyzing a scan to sending the reviewed report back to the patient record."
+        art={<Workspace mode="intake" />}
+      >
+        <ButtonLink href="/contact/">Talk to an architect</ButtonLink>
+        <ButtonLink href="/explainable-ai/" variant="secondary">
+          Explainable AI
+        </ButtonLink>
+      </Intro>
+      <nav className="wrap shortcuts" aria-label="Solution modules">
+        {solutions.map((s, i) => {
+          const I = productIcons[i];
+          return (
+            <a key={s.number} href={'#solution-' + s.number}>
+              <I />
+              {s.cardTitle}
+              <ArrowDownRight />
+            </a>
+          );
+        })}
+      </nav>
+      <Modules />
+      <Cta
+        title="Discuss your integration"
+        body="Walk through PACS and EHR integration options for your environment."
+        action="Talk to an architect"
+      />
+    </>
+  );
+}

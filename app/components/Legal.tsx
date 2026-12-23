@@ -1,2 +1,61 @@
-import { Eyebrow } from './Shell';
-export function LegalPage({ label, title, intro, sections }: { label:string; title:string; intro:string; sections:{title:string;body:string[]}[] }) { return <><section className="page-hero"><div className="section"><Eyebrow>{label}</Eyebrow><h1>{title}</h1><p>{intro}</p><p className="legal-updated">Last updated · 01 May 2026 · Version 1.2 · India · Global</p></div></section><section className="section narrow"><div className="legal-layout"><nav className="legal-nav"><span>On this page</span>{sections.map(section => <a href={`#${section.title.toLowerCase().replaceAll(' ','-')}`} key={section.title}>{section.title}</a>)}<strong>Need clarification?</strong><a href="mailto:privacy@imagingiq.ai">privacy@imagingiq.ai</a></nav><article className="article-body legal-body">{sections.map((section,index)=><section id={section.title.toLowerCase().replaceAll(' ','-')} key={section.title}><h2>{String(index+1).padStart(2,'0')}. {section.title}</h2>{section.body.map(p=><p key={p}>{p}</p>)}</section>)}</article></div></section></>; }
+import { Crumb } from './Elements';
+import { Cookie, FileText, LockKeyhole, ArrowDownRight, Mail } from 'lucide-react';
+export function LegalPage({
+  label,
+  title,
+  intro,
+  sections,
+}: {
+  label: string;
+  title: string;
+  intro: string;
+  sections: { title: string; body: string[] }[];
+}) {
+  const Icon = label.includes('Privacy') ? LockKeyhole : label.includes('Terms') ? FileText : Cookie;
+  const id = (s: string) => s.toLowerCase().replaceAll(' ', '-');
+  return (
+    <>
+      <div className="wash">
+        <div className="wrap">
+          <Crumb title={label} />
+          <div className="legal-heading">
+            <Icon />
+            <div>
+              <h1>{title}</h1>
+              <p>{intro}</p>
+              <small>Updated 01 May 2026 · Version 1.2 · India · Global</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="wrap reading">
+        <aside>
+          <b>On this page</b>
+          {sections.map((s) => (
+            <a href={'#' + id(s.title)} key={s.title}>
+              {s.title}
+              <ArrowDownRight />
+            </a>
+          ))}
+          <a href="mailto:privacy@imagingiq.ai">
+            <Mail />
+            privacy@imagingiq.ai
+          </a>
+        </aside>
+        <article className="article-copy">
+          {sections.map((s, i) => (
+            <section key={s.title} id={id(s.title)}>
+              <h2>
+                <small>{String(i + 1).padStart(2, '0')}</small>
+                {s.title}
+              </h2>
+              {s.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </section>
+          ))}
+        </article>
+      </div>
+    </>
+  );
+}

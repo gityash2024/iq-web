@@ -1,19 +1,111 @@
-import { Icon, IconName } from './Icons';
-import { Eyebrow } from './Shell';
-export function DataOrb() { return <div className="data-orb" aria-hidden="true"><div className="orb-ring ring-one" /><div className="orb-ring ring-two" /><div className="orb-core"><span>IQ</span></div><div className="orb-node node-one" /><div className="orb-node node-two" /><div className="orb-node node-three" /></div>; }
-export function TrustPills() { return <div className="trust-pills"><span><Icon name="shield" size={16} /> Explainable</span><span><Icon name="fileCheck" size={16} /> Auditable</span><span><Icon name="user" size={16} /> Clinician-led</span><span><Icon name="network" size={16} /> Interoperable</span></div>; }
-export function Pipeline({ steps }: { steps: { number: string; label: string; title: string; description: string; icon: string }[] }) { return <div className="pipeline">{steps.map((step, index) => <div className="pipeline-step" key={step.number}><div className="pipeline-marker"><span>{step.number}</span><Icon name={step.icon as IconName} size={20} /></div><div><span className="step-label">{step.label}</span><h3>{step.title}</h3><p>{step.description}</p></div>{index < steps.length - 1 && <div className="pipeline-line" />}</div>)}</div>; }
-export function ScanPanel() { return <div className="scan-panel"><div className="scan-toolbar"><span className="toolbar-dot" /><span className="toolbar-dot" /><span className="toolbar-dot" /><span className="toolbar-title">evidence.review / 0148</span><span className="confidence">94.2% confidence</span></div><div className="scan-canvas"><div className="scan-grid" /><div className="scan-slice"><div className="scan-lobe" /><div className="scan-marker marker-a" /><div className="scan-marker marker-b" /></div><div className="scan-sidebar"><span>ATTENTION</span><div className="bar bar-one" /><div className="bar bar-two" /><div className="bar bar-three" /><span>SALIENCY</span><div className="mini-map" /></div></div><div className="scan-caption"><span>FIG. 04 · EVIDENCE VIEW</span><span>Clinician review active</span></div></div>; }
+import {
+  ScanLine,
+  ClipboardCheck,
+  ListOrdered,
+  ChartSpline,
+  FileCheck2,
+  Network,
+  ArrowRight,
+  ArrowUpRight,
+  Fingerprint,
+  ClipboardList,
+  Route,
+  Workflow,
+  ShieldCheck,
+  Database,
+  Brain,
+  UserRoundCheck,
+  Server,
+  Shield,
+  FileBadge,
+  Cable,
+} from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { solutions, team } from '../data/site';
+export const productIcons = [ScanLine, ClipboardCheck, ListOrdered, ChartSpline, FileCheck2, Network];
+const solutionImages = ['imaging', 'decision', 'triage', 'analytics', 'reporting', 'integration'];
 
-export function JourneyStory({ steps }: { steps: typeof import('../data/site').journey }) { return <div className="journey-story reveal-stagger">{steps.map((step, index) => <article className="journey-card" key={step.number}><div className="journey-art"><img src={step.image} alt={step.label} loading={index === 0 ? 'eager' : 'lazy'} /><span>FRAME {step.number} · {step.label}</span></div><div className="journey-card-copy"><span className="step-label">{step.number} · {step.label}</span><h3>{step.title}</h3><p>{step.description}</p></div></article>)}</div>; }
-
-export function SolutionSurface({ item, index }: { item: typeof import('../data/site').solutions[number]; index: number }) {
-  const panel = index === 1 ? <div className="mock-card decision-mock"><span className="mock-label">DECISION CARD · IN-PACS</span><div className="mock-row"><strong>Pulmonary nodule</strong><b>0.91</b></div><p>Solid, 8 mm, RUL. Recommended follow-up CT at 6 months per Fleischner.</p><span className="mock-ref">FLEISCHNER · REF·081</span><div className="mock-actions"><button>Accept</button><button>Modify</button><button>Dismiss</button></div></div> : index === 2 ? <div className="mock-card worklist-mock"><span className="mock-label">WORKLIST · 24 ACTIVE</span><div className="mock-sort">SORT: AI PRIORITY</div>{[['CRIT','CT Head · 64F · suspected ICH','0.94'],['HIGH','CXR · 40M · RUL opacity','0.86'],['MED','MR Brain · 28F · routine FU','0.74'],['LOW','US Abdomen · 52M','0.58']].map(row => <div className="work-row" key={row[1]}><span className={`urgency ${row[0].toLowerCase()}`}>{row[0]}</span><span>{row[1]}</span><b>{row[2]}</b></div>)}</div> : index === 3 ? <div className="mock-card analytics-mock"><span className="mock-label">LESION VOLUME · 12-MONTH</span><div className="analytics-chart"><span className="chart-axis">BASELINE</span><strong>8.4 <small>cm³</small></strong><div className="chart-arrow">→</div><span className="chart-axis">CURRENT</span><strong>2.1 <small>cm³</small></strong></div><b className="reduction">−75% <small>REDUCTION</small></b></div> : index === 4 ? <div className="mock-card report-mock"><span className="mock-label">REPORT DRAFT · STUDY 2407-A</span><p><b>FINDINGS:</b><br />Non-contrast CT of the head demonstrates a <mark>hyperdense focus</mark> in the right basal ganglia, measuring <mark>2.1 × 1.8 cm</mark>.</p><p><b>IMPRESSION:</b><br />Findings consistent with acute right basal ganglia hemorrhage. Clinical correlation recommended.</p><span className="mock-ref">DRAFT · awaiting clinician sign-off · 3 evidence links</span></div> : index === 5 ? <div className="mock-card integration-mock"><span className="mock-label">PACS · RIS · EHR</span><div className="integration-flow"><b>PACS</b><i>↔</i><b>iQ</b><i>↔</i><b>EHR</b></div><div className="protocol-pills"><span>DICOM SR</span><span>HL7 FHIR</span><span>SSO / SAML</span></div></div> : <ScanPanel />;
-  return <article className="surface-row reveal"><div className="surface-copy"><span className="step-label">{item.number} — {item.tag}</span><h2>{item.eyebrow}<br /><em>{item.title}.</em></h2><p>{item.description}</p><ul>{item.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></div><div className="surface-visual">{panel}</div></article>;
+export function SolutionLinks() {
+  return (
+    <div className="products">
+      {solutions.map((s, i) => (
+        <Link className="product reveal" data-enter={i % 2 ? 'right' : 'left'}
+          href={'/solutions/#solution-' + s.number} key={s.number}>
+          <div className="product-art">
+            <Image src={'/studio/home/' + solutionImages[i] + '.webp'}
+              width={506} height={504} alt="" />
+          </div>
+          <div className="product-copy">
+            <h3>{s.cardTitle}</h3>
+            <p>{s.description}</p>
+          </div>
+          <ArrowRight className="product-open" size={20} aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
+  );
 }
-
-export function ProcessGrid() { const items = [['01','Study arrives','From PACS via DICOM listener — seconds after scan completion.'],['02','Inference + evidence','Prediction bundled with saliency, attention, and an NL justification.'],['03','Clinician review','Accept, modify, or dismiss — every correction is logged for the model.'],['04','Signed report','DICOM SR + HL7 FHIR delivery back to the EHR — closed loop.'],['05','Feedback loop','Drift caught early. Regressions surfaced before they become clinical.']]; return <div className="process-grid reveal-stagger">{items.map(item => <article key={item[0]}><span>STEP {item[0]}</span><h3>{item[1]}</h3><p>{item[2]}</p></article>)}</div>; }
-
-export function ComplianceGrid() { return <div className="compliance-grid reveal"><div><Eyebrow>Compliance & certifications</Eyebrow><h3>Built and operated to clinical-grade standards.</h3></div><div className="compliance-badges"><a href="https://www.hhs.gov/hipaa/index.html" target="_blank" rel="noreferrer"><img src="/assets/master/icons/icon-shield.png" alt="" /><b>HIPAA</b><span>PHI handling, audit logs</span></a><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2" target="_blank" rel="noreferrer"><img src="/assets/master/icons/icon-badge.png" alt="" /><b>SOC 2 Type II</b><span>Annual attestation</span></a><a href="https://www.fda.gov/medical-devices/digital-health-center-excellence" target="_blank" rel="noreferrer"><img src="/assets/master/icons/icon-doc-check.png" alt="" /><b>FDA pathway</b><span>510(k) advisory</span></a><a href="https://www.dicomstandard.org/" target="_blank" rel="noreferrer"><img src="/assets/master/icons/icon-network.png" alt="" /><b>DICOM · HL7 FHIR</b><span>PACS / RIS / EHR ready</span></a></div></div>; }
-
-export function Testimonial() { return <div className="testimonial reveal"><div><Eyebrow>Voices from the field</Eyebrow><blockquote>“It&apos;s the first AI I&apos;ve actually trusted in a reading room. The model points at <em>exactly</em> what it noticed — and shows me what it didn&apos;t. That changes the conversation entirely.”</blockquote><cite>Dr. Meera Patel, MD <span>Lead Radiologist · Apollo Health · Delhi-NCR</span></cite></div><img src="/assets/master/master-portrait.jpg" alt="Portrait of Dr. Meera Patel" loading="lazy" /></div>; }
+export function Facts({ company = false }: { company?: boolean }) {
+  const items = [
+    company
+      ? ([team.length + ' people', 'Across four disciplines', UserRoundCheck] as const)
+      : (['Human-led', 'Clinician sign-off', UserRoundCheck] as const),
+    ['Brain MRI', 'Current clinical focus', Brain],
+    ['DICOM', 'PACS, RIS and EHR', Database],
+    ['On-prem', 'VPC or hybrid deployment', Server],
+  ] as const;
+  return (
+    <div className="facts">
+      <div className="wrap">
+        <svg className="facts-route" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+          <path className="facts-route-base" d="M0 18H24C38 18 38 146 58 146H242C262 146 262 18 282 18H318C338 18 338 146 358 146H542C562 146 562 18 582 18H618C638 18 638 146 658 146H842C862 146 862 18 882 18H918C938 18 938 146 958 146H1142C1162 146 1162 18 1182 18H1200" />
+          <path className="facts-route-flow" d="M0 18H24C38 18 38 146 58 146H242C262 146 262 18 282 18H318C338 18 338 146 358 146H542C562 146 562 18 582 18H618C638 18 638 146 658 146H842C862 146 862 18 882 18H918C938 18 938 146 958 146H1142C1162 146 1162 18 1182 18H1200" />
+        </svg>
+        {items.map(([name, body, I]) => (
+          <div key={name}>
+            <I />
+            <div>
+              <strong>{name}</strong>
+              <span>{body}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+export const standards = [
+  ['HIPAA', 'PHI handling and audit logs', 'https://www.hhs.gov/hipaa/index.html', ShieldCheck, Fingerprint],
+  [
+    'SOC 2 Type II',
+    'Annual attestation',
+    'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2',
+    FileBadge,
+    ClipboardList,
+  ],
+  [
+    'FDA pathway',
+    '510(k) advisory',
+    'https://www.fda.gov/medical-devices/digital-health-center-excellence',
+    Shield,
+    Route,
+  ],
+  ['DICOM · HL7 FHIR', 'PACS, RIS and EHR', 'https://www.dicomstandard.org/', Cable, Workflow],
+] as const;
+export function Standards() {
+  return (
+    <div className="standards">
+      {standards.map(([title, description, href, , CardIcon]) => (
+        <a key={title} href={href} target="_blank" rel="noreferrer">
+          <span className="standard-symbol"><CardIcon aria-hidden="true" /></span>
+          <span className="standard-arrow"><ArrowUpRight aria-hidden="true" /></span>
+          <div className="standard-copy">
+            <strong>{title}</strong>
+            <p>{description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  );
+}

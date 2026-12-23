@@ -6,16 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app"
   },
   "dependencies": {
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "lucide-react": "latest",
+    "motion": "^15.0.3",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
     "typescript": "latest"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3"
   }
 }

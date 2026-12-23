@@ -1,6 +1,27 @@
-import type { Metadata } from 'next';
-import { ButtonLink, Eyebrow, SectionHeader } from '../components/Shell';
-import { CaseCard } from '../components/Cards';
-import { cases } from '../data/site';
-export const metadata: Metadata = { title: 'Case Studies', description: 'Production AI in the reading room.' };
-export default function CaseStudies() { return <><section className="page-hero"><div className="section"><Eyebrow>Case Studies</Eyebrow><h1>Production AI in the <em>reading room.</em></h1><p>Stories from teams operating explainable diagnostic AI at scale — across radiology, neurology, oncology, cardiology, and operations.</p></div></section><section className="section"><SectionHeader eyebrow="Selected work" title={<>Proof in <em>the workflow.</em></>} >Real-world applications of explainable, patient-centric imaging intelligence.</SectionHeader><div className="case-grid case-grid-wide">{cases.map(item => <CaseCard key={item.slug} item={item} />)}</div></section><section className="cta-band"><div className="cta-inner"><div><Eyebrow>Your workflow is next</Eyebrow><h2>Find the first useful deployment.</h2><p>Talk through your modality mix, your operating model, and the evidence your clinicians need.</p></div><ButtonLink href="/contact">Request a demo</ButtonLink></div></section></>; }
+import { Crumb, Cta } from '../components/Elements';
+import { Library } from '../components/Library';
+export const metadata = {
+  title: 'Case studies',
+  description: 'Explore how clinical teams use explainable imaging AI.',
+};
+export default function Cases() {
+  return (
+    <>
+      <div className="wrap">
+        <Crumb title="Case studies" />
+        <div className="index-heading">
+          <h1>Case studies</h1>
+          <p>
+            How clinical teams use ImagingIQ to prioritize worklists, review findings and track changes
+            across scans.
+          </p>
+        </div>
+        <Library clinical />
+      </div>
+      <Cta
+        title="Where would you start?"
+        body="Tell us about your modality mix and the evidence your clinicians need."
+      />
+    </>
+  );
+}

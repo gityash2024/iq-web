@@ -1,5 +1,49 @@
-import type { Metadata } from 'next';
-import { Eyebrow, SectionHeader } from '../components/Shell';
-import { ContactPanel } from '../components/Detail';
-export const metadata: Metadata = { title: 'Contact', description: 'Talk to ImagingIQ about a demo, a pilot, a partnership, or research.' };
-export default function Contact() { return <><section className="page-hero"><div className="section"><Eyebrow>Contact</Eyebrow><h1>Let&apos;s <em>talk.</em></h1><p>Share a few details and we&apos;ll come back within two business days. No sales sequences, no marketing automation — a real person reads every note.</p></div></section><ContactPanel /><section className="section contact-details"><SectionHeader eyebrow="Direct channels" title={<>Reach the <em>right person.</em></>} /><div className="contact-grid"><a href="mailto:hello@imagingiq.ai"><span>Email</span><strong>hello@imagingiq.ai</strong></a><a href="tel:+919876543210"><span>Phone</span><strong>+91 98765 43210</strong></a><a href="mailto:sales@imagingiq.ai"><span>Sales</span><strong>sales@imagingiq.ai</strong></a><a href="mailto:press@imagingiq.ai"><span>Press</span><strong>press@imagingiq.ai</strong></a></div><div className="office-card"><div><span>Office</span><strong>Unit 18, Floor 18, Tower B,<br />Emaar Digital Greens, Sector 61,<br />Gurugram, Haryana 122011, India</strong></div><div><span>Hours</span><strong>Mon – Sat · 9:00 AM – 6:00 PM IST</strong></div></div></section></>; }
+import { Artwork } from '../components/Artwork';
+import { Crumb } from '../components/Elements';
+import { DemoForm } from '../components/Forms';
+import { Mail, Phone, MessagesSquare, Newspaper, MapPin, Clock3 } from 'lucide-react';
+export const metadata = { title: 'Contact', description: 'Request a demo or talk to ImagingIQ.' };
+const channels = [
+  ['General', 'hello@imagingiq.ai', Mail],
+  ['Phone', '+91 98765 43210', Phone],
+  ['Sales', 'sales@imagingiq.ai', MessagesSquare],
+  ['Press', 'press@imagingiq.ai', Newspaper],
+] as const;
+export default function Contact() {
+  return (
+    <div className="wrap">
+      <Crumb title="Contact" />
+      <div className="pair form-section contact">
+        <div>
+          <h1>Talk to our team</h1>
+          <p>
+            Request a demo, discuss a pilot or share a research question. A member of our team will reply
+            within two business days.
+          </p>
+          <Artwork motif="connection" alt="Illustration of connected imaging sites" />
+          <div className="channels">
+            {channels.map(([title, text, I]) => (
+              <a key={title} href={title === 'Phone' ? 'tel:+919876543210' : 'mailto:' + text}>
+                <I />
+                <span>
+                  {title}
+                  <strong>{text}</strong>
+                </span>
+              </a>
+            ))}
+          </div>
+          <div className="location">
+            <MapPin />
+            <p>
+              403, 4th Floor, Picasso Center, Sector 61, Gurugram, Haryana 122011,
+              India
+            </p>
+            <Clock3 />
+            <p>Mon – Sat · 9 AM – 6 PM IST</p>
+          </div>
+        </div>
+        <DemoForm />
+      </div>
+    </div>
+  );
+}
