@@ -340,6 +340,12 @@ main:has(.home-opening) .wash {
     linear-gradient(105deg, #acc9d7, #9da9be 38%, #bfc7f3 70%, #c4ded9) border-box;
   box-shadow: 0 23px 50px -34px #343f66a6;
 }
+main:has(.home-opening) .reading-room {
+  padding-bottom: clamp(48px, 5vw, 76px);
+}
+main:has(.home-opening) .home-banner {
+  margin-top: clamp(28px, 3.5vw, 54px);
+}
 .home-banner::before {
   content: '';
   position: absolute;
@@ -384,28 +390,86 @@ main:has(.home-opening) .wash {
 .atlas-comparison {
   min-width: 0;
   color: #eef3ff;
-  background: #111e31;
-  border: 1px solid #6c82a1;
-  border-radius: 22px 12px 22px 12px;
+  background: linear-gradient(145deg, #ffffff, #f1f5fc);
+  border: 1px solid #b6c8e1;
+  border-radius: 18px 9px 18px 9px;
   overflow: hidden;
-  box-shadow: 0 22px 44px -28px #253c6980;
+  box-shadow: 0 18px 36px -28px #344b7680, inset 0 1px #fff;
 }
-.atlas-comparison .scan-header { padding: 8px clamp(12px, 2vw, 28px); min-height: 48px; }
-.atlas-comparison .scan-header svg { color: #aae3e4; }
+.atlas-comparison .scan-header {
+  padding: 8px clamp(12px, 2vw, 28px);
+  min-height: 48px;
+  color: var(--ink);
+  background: linear-gradient(110deg, #f8fbff, #edf3fc);
+  border-bottom: 1px solid #d5dfed;
+}
+.atlas-comparison .scan-header svg { color: var(--blue); }
+.atlas-comparison .scan-header strong { color: var(--ink); }
+.atlas-comparison .scan-header > span { color: #5a6b87; border-color: #c7d3e4; }
+.atlas-comparison .scan-header a { color: #4f5f86; }
+.atlas-comparison .scan-header a:hover { color: var(--blue); }
 .atlas-comparison-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: radial-gradient(ellipse at center, #22354b, #0c1625 74%);
+  gap: 1px;
+  background: #d4deec;
 }
-.atlas-comparison-pair figure { display: grid; justify-items: center; gap: 10px; padding: clamp(10px, 1.55vw, 26px) 8px; }
-.atlas-comparison-pair figure + figure { border-left: 1px solid #b0c7e435; }
-.atlas-comparison-pair .tissue-view { width: min(94%, 340px); height: auto; aspect-ratio: 362 / 434; }
-.atlas-comparison-pair img { object-fit: contain; mix-blend-mode: screen; }
+.atlas-comparison-pair figure {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(10px, 1.35vw, 20px) 8px;
+  background: #f8faff;
+}
+.atlas-comparison-pair .tissue-view {
+  width: min(94%, 340px);
+  height: auto;
+  aspect-ratio: 362 / 434;
+  border: 1px solid #c2d0e2;
+  border-radius: 12px;
+  background: #132239;
+  box-shadow: 0 10px 22px -18px #243d6a, inset 0 1px #fff;
+  overflow: hidden;
+}
+.atlas-comparison-pair img { object-fit: contain; mix-blend-mode: normal; }
 .atlas-comparison-pair .tissue-layer { mix-blend-mode: normal; opacity: var(--map-opacity); animation: none; }
-.atlas-comparison-pair figcaption { color: #dbe3f4; font: 550 clamp(11px, .85vw, 14px)/1.45 Inter, sans-serif; text-align: center; }
-.atlas-opacity { display: flex; align-items: center; gap: 12px; padding: 6px clamp(12px, 2vw, 28px); border-top: 1px solid #53637b; font-size: 13px; background: #21334a; }
-.atlas-opacity input { flex: 1; min-width: 0; height: 36px; accent-color: #aaebe0; cursor: pointer; }
-.atlas-opacity span:last-child { min-width: 4ch; text-align: right; font-variant-numeric: tabular-nums; }
+.atlas-comparison-pair figcaption { color: #415474; font: 600 clamp(11px, .85vw, 14px)/1.45 Inter, sans-serif; text-align: center; }
+.atlas-opacity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px clamp(12px, 2vw, 28px);
+  border-top: 1px solid #d3deed;
+  color: #4a5d7c;
+  font-size: 13px;
+  background: #f6f9ff;
+}
+.atlas-opacity input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, #73d7d3, #c2a9f3) center / 100% 4px no-repeat;
+}
+.atlas-opacity input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #7047df;
+  box-shadow: 0 0 0 3px #7047df2b, 0 4px 8px -5px #263c6b;
+}
+.atlas-opacity input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #7047df;
+  box-shadow: 0 0 0 3px #7047df2b, 0 4px 8px -5px #263c6b;
+}
+.atlas-opacity span:last-child { min-width: 4ch; color: #26395d; text-align: right; font-variant-numeric: tabular-nums; }
 #connected-systems .standards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

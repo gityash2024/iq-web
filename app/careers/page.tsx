@@ -1,4 +1,4 @@
-import { Artwork } from '../components/Artwork';
+import Image from 'next/image';
 import { ButtonLink, Intro, SectionHeader, Cta, Eyebrow } from '../components/Elements';
 import { Openings } from '../components/Openings';
 import { CareerForm } from '../components/Forms';
@@ -22,7 +22,7 @@ export default function Careers() {
         label="Careers"
         title="Build tools for the reading room"
         description="Work with clinicians to make AI findings easier to check. Our team works remotely and meets in Gurugram each quarter."
-        art={<Artwork motif="oversight" alt="Connections between AI analysis and human review" />}
+        art={<div className="careers-hero-art"><Image src="/studio/careers/careers-hero.png" alt="Translucent staircase with clinical AI data tiles and a glowing pathway" fill priority sizes="(max-width: 740px) 92vw, 54vw" /></div>}
       >
         <ButtonLink href="#open-roles">View {jobs.length} openings</ButtonLink>
         <ButtonLink variant="secondary" href="/team/">
@@ -92,7 +92,11 @@ export default function Careers() {
             Tell us about the kind of work you want to do. We welcome open applications and reply to
             every applicant.
           </p>
-          <Artwork motif="research" alt="Reference brain scan and model connections" />
+          <figure className="contact-visual careers-contact-visual"><Image src="/studio/contact/contact-hero.png" alt="Soft translucent speech bubbles and an envelope representing a conversation with ImagingIQ" width={1774} height={887} /></figure>
+          <div className="careers-visual-cta">
+            <p>Not seeing the right opening? Tell us what you want to build.</p>
+            <ButtonLink href="/contact/" variant="secondary">Talk to the team</ButtonLink>
+          </div>
         </div>
         <CareerForm />
       </section>

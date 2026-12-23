@@ -102,6 +102,34 @@ export function TissueView({ file, alt, overlay, light = false }: { file: string
 
 export function AtlasComparison() {
   const [opacity, setOpacity] = useState(80);
+  const [autoPreview, setAutoPreview] = useState(true);
+  const opacityRef = useRef(opacity);
+  const directionRef = useRef(-1);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    opacityRef.current = opacity;
+  }, [opacity]);
+
+  useEffect(() => {
+    if (!autoPreview || reduceMotion) return;
+    const timer = window.setInterval(() => {
+      let next = opacityRef.current + directionRef.current;
+      if (next <= 35) {
+        next = 36;
+        directionRef.current = 1;
+      } else if (next >= 85) {
+        next = 84;
+        directionRef.current = -1;
+      }
+      opacityRef.current = next;
+      setOpacity(next);
+    }, 90);
+    return () => window.clearInterval(timer);
+  }, [autoPreview, reduceMotion]);
+
+  const stopAutoPreview = () => setAutoPreview(false);
+
   return (
     <div className="atlas-comparison reveal" data-enter="left">
       <ScanHeader format="T1 MRI" title="Axial view" />
@@ -113,11 +141,13 @@ export function AtlasComparison() {
           </figure>
         ))}
       </div>
-      <label className="atlas-opacity">
+      <label className="atlas-opacity" data-auto-preview={autoPreview}>
         <span>Map opacity</span>
-        <input type="range" min="0" max="100" step="5" value={opacity}
+        <input type="range" min="0" max="100" step="1" value={opacity}
           aria-label="Map opacity" aria-valuetext={opacity + ' percent'}
-          onChange={(event) => setOpacity(event.target.valueAsNumber)} />
+          onFocus={stopAutoPreview}
+          onPointerDown={stopAutoPreview}
+          onChange={(event) => { stopAutoPreview(); setOpacity(event.target.valueAsNumber); }} />
         <span aria-hidden="true">{opacity}%</span>
       </label>
     </div>

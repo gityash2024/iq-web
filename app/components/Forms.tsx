@@ -102,7 +102,7 @@ export function DemoForm() {
           ImagingIQ.
         </span>
       </label>
-      <button className="button button-primary full" type="submit">
+      <button className="button button-primary full prepare-email-button" type="submit">
         Prepare email
       </button>
       <p className="form-note full">Opens your email app. Please leave out patient information.</p>
@@ -211,7 +211,7 @@ export function CareerForm() {
         <input type="checkbox" required />{' '}
         <span>I consent to ImagingIQ contacting me about this application.</span>
       </label>
-      <button className="button button-primary full" type="submit">
+      <button className="button button-primary full prepare-email-button" type="submit">
         Prepare application email
       </button>
     </form>

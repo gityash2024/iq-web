@@ -96,8 +96,8 @@ export const standards = [
 export function Standards() {
   return (
     <div className="standards">
-      {standards.map(([title, description, href, , CardIcon]) => (
-        <a key={title} href={href} target="_blank" rel="noreferrer">
+      {standards.map(([title, description, href, , CardIcon], index) => (
+        <a className="reveal" data-enter={index % 2 ? 'right' : 'left'} key={title} href={href} target="_blank" rel="noreferrer">
           <span className="standard-symbol"><CardIcon aria-hidden="true" /></span>
           <span className="standard-arrow"><ArrowUpRight aria-hidden="true" /></span>
           <div className="standard-copy">

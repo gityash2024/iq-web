@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './components/shell.css';
 import './components/workspace.css';
+import './components/explainable.css';
 import { Shell } from './components/Shell';
 
 export const metadata: Metadata = {

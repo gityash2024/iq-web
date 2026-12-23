@@ -8,54 +8,54 @@ type Photo = { kind: 'photo'; src: string; title: string; detail: string };
 type Film = { kind: 'video'; src: string; poster: string; title: string; detail: string };
 type GalleryItem = Photo | Film;
 
-function photo(file: string, title: string, detail: string): Photo {
-  return { kind: 'photo', src: `/studio/home/${file}.webp`, title, detail };
-}
+const officeRoot = '/studio/gallery/office/4k';
+const officeVideoRoot = '/studio/gallery/office';
+const officePhotos = [
+  ['office-01.jpeg', 'The room comes alive', 'Office moments'],
+  ['office-02.jpeg', 'A quick team huddle', 'Office moments'],
+  ['office-03.jpeg', 'Ideas in the open', 'Office moments'],
+  ['office-04.jpeg', 'Building together', 'Office moments'],
+  ['office-05.jpeg', 'A closer look', 'Office moments'],
+  ['office-06.jpeg', 'Game face on', 'Fun Friday'],
+  ['office-07.jpeg', 'A little friendly competition', 'Fun Friday'],
+  ['office-08.jpeg', 'The team at work', 'Office moments'],
+  ['office-09.jpeg', 'One more round', 'Fun Friday'],
+  ['office-10.jpeg', 'Making room for ideas', 'Office moments'],
+  ['office-wide-01.jpeg', 'The whole team', 'Office moments'],
+  ['office-wide-02.jpeg', 'A shared moment', 'Office moments'],
+] as const;
 
-const photos = [
-  photo('insight-explainable-ai', 'Evidence in view', 'Explainable AI'),
-  photo('case-radiology-triage', 'A faster first read', 'Radiology triage'),
-  photo('insight-trust-feature', 'Designing for trust', 'Clinical trust'),
-  photo('case-clinician-loop', 'The clinician loop', 'Product research'),
-  photo('insight-human-oversight', 'Human oversight', 'Responsible AI'),
-  photo('evidence-review-realistic', 'Review with context', 'Evidence review'),
-  photo('worklist-realistic', 'Inside the reading room', 'Workflow design'),
-  photo('decision', 'A clear decision', 'Decision support'),
-  photo('reporting', 'From signal to report', 'Reporting'),
-  photo('integration', 'Connecting the workflow', 'Integrations'),
-  photo('triage', 'Prioritise what matters', 'Triage'),
-  photo('analytics', 'Patterns become visible', 'Analytics'),
+const officeItems: GalleryItem[] = [
+  ...officePhotos.slice(0, 10).map(([file, title, detail]) => ({
+    kind: 'photo' as const,
+    src: `${officeRoot}/${file}`,
+    title,
+    detail,
+  })),
+  {
+    kind: 'video' as const,
+    src: `${officeVideoRoot}/fun-friday-01.mov`,
+    poster: `${officeRoot}/office-wide-01.jpeg`,
+    title: 'Fun Friday, in motion',
+    detail: 'Office film',
+  },
+  {
+    kind: 'video' as const,
+    src: `${officeVideoRoot}/fun-friday-02.mov`,
+    poster: `${officeRoot}/office-wide-02.jpeg`,
+    title: 'The team takes five',
+    detail: 'Office film',
+  },
+  {
+    kind: 'video' as const,
+    src: `${officeVideoRoot}/fun-friday-03.mp4`,
+    poster: `${officeRoot}/office-wide-01.jpeg`,
+    title: 'A day with the team',
+    detail: 'Office film',
+  },
 ];
 
-const domePhotos = [
-  ...photos,
-  photo('hero-evidence', 'Traceable evidence', 'Model output'),
-  photo('clinical-consult', 'Clinical consultation', 'Clinical collaboration'),
-  photo('optical-film', 'A closer look', 'Imaging systems'),
-  photo('case-multi-site', 'One system, many sites', 'Deployment'),
-  photo('imaging', 'The image stays central', 'Imaging intelligence'),
-  photo('hero-intake', 'Scan intake', 'Data intake'),
-];
-
-const videos: Film[] = [
-  ['Signals in motion', 'deeptek-hero-poster.jpg'],
-  ['A calmer worklist', 'worklist-realistic.webp'],
-  ['Built for the reading room', 'clinical-consult.webp'],
-  ['The evidence layer', 'evidence-review-realistic.webp'],
-  ['From scan to sign-off', 'reporting.webp'],
-  ['People in the loop', 'case-clinician-loop.webp'],
-].map(([title, poster]) => ({
-  kind: 'video',
-  src: '/studio/home/deeptek-hero.mp4',
-  poster: `/studio/home/${poster}`,
-  title,
-  detail: 'Sample film',
-}));
-
-const archive = [
-  photos[0], videos[0], photos[2], videos[1], photos[4], photos[5], videos[2],
-  photos[7], videos[3], photos[9], photos[10], videos[4], videos[5], photos[11],
-];
+const archive = officeItems;
 
 function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -105,131 +105,153 @@ function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void })
   );
 }
 
-function CircularGallery({ onOpen }: { onOpen: (item: Photo) => void }) {
+function OfficeCarousel({ onOpen }: { onOpen: (item: GalleryItem) => void }) {
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const dragStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => setActive((current) => (current + 1) % officeItems.length), 4600);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  function move(direction: number) {
+    setActive((current) => (current + direction + officeItems.length) % officeItems.length);
+  }
 
   return (
-    <div className="gallery-circular-wrap">
-      <div className="gallery-circular">
-        {[-2, -1, 0, 1, 2].map((offset) => {
-          const index = (active + offset + photos.length) % photos.length;
-          const item = photos[index];
+    <div
+      className="gallery-office-carousel"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onPointerDown={(event) => { dragStart.current = event.clientX; }}
+      onPointerUp={(event) => {
+        if (dragStart.current !== null && Math.abs(event.clientX - dragStart.current) > 40) {
+          move(event.clientX < dragStart.current ? 1 : -1);
+        }
+        dragStart.current = null;
+      }}
+      onPointerCancel={() => { dragStart.current = null; }}
+    >
+      <div className="gallery-office-stage" aria-live="polite">
+        {officeItems.map((item, index) => {
+          let offset = index - active;
+          if (offset > officeItems.length / 2) offset -= officeItems.length;
+          if (offset < -officeItems.length / 2) offset += officeItems.length;
           const distance = Math.abs(offset);
-          const focused = offset === 0;
+          const visible = distance <= 2;
           return (
-            <button
-              key={`${item.src}-${offset}`}
-              type="button"
-              className={`gallery-orbit-card${focused ? ' is-active' : ''}`}
-              style={{
-                '--orbit-offset': offset,
-                '--orbit-drop': Math.min(distance * distance * 12, 52) + 'px',
-                '--orbit-scale': 1 - Math.min(distance, 3) * 0.13,
-                '--orbit-visible': 1,
-                zIndex: 4 - Math.min(distance, 4),
-              } as CSSProperties}
-              aria-label={`${focused ? 'Open' : 'Select'} ${item.title}`}
-              onClick={() => {
-                if (focused) onOpen(item);
-                else setActive(index);
-              }}
-            >
-              <Image src={item.src} alt="" fill draggable={false} loading="eager" sizes="(max-width: 740px) 58vw, 26vw" />
-              <span>{item.title}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="gallery-circular-counter">{String(active + 1).padStart(2, '0')} / {photos.length}</div>
-    </div>
-  );
-}
-
-function DomeGallery({ onOpen }: { onOpen: (item: Photo) => void }) {
-  return (
-    <div className="gallery-dome-stage">
-      <div className="gallery-dome-sphere">
-        {Array.from({ length: 60 }, (_, index) => {
-          const item = domePhotos[index % domePhotos.length];
-          const column = index % 12;
-          const row = Math.floor(index / 12);
-          const longitude = ((column - 5.5) / 5.5) * 1.08;
-          const latitude = ((row - 2) / 2) * 0.62;
-          const domeCurve = 0.55 + Math.cos(longitude) * 0.45;
-          const x = Math.sin(longitude) * 630;
-          const y = Math.sin(latitude) * 390 * domeCurve;
-          const z = Math.cos(longitude) * Math.cos(latitude) * 250;
-          return (
-            <button
-              type="button"
-              className="gallery-dome-tile"
-              style={{
-                '--tile-x': `${x.toFixed(2)}px`,
-                '--tile-y': `${y.toFixed(2)}px`,
-                '--tile-z': `${z.toFixed(2)}px`,
-                '--tile-rotate-y': `${(longitude * -30).toFixed(2)}deg`,
-                '--tile-rotate-x': `${(latitude * -24).toFixed(2)}deg`,
-                zIndex: Math.round(z + 240),
-              } as CSSProperties}
+            <article
+              className={`gallery-office-card${item.title === 'Making room for ideas' ? ' gallery-office-card-focus' : ''}${offset === 0 ? ' is-active' : ''}${visible ? '' : ' is-hidden'}`}
               key={`${item.src}-${index}`}
-              aria-label={`Open ${item.title}`}
+              style={{
+                '--office-offset': offset,
+                '--office-scale': 1 - Math.min(distance, 2) * .15,
+                '--office-rotate': offset * -7,
+                '--office-opacity': visible ? 1 - distance * .2 : 0,
+                zIndex: 10 - distance,
+              } as CSSProperties}
+              tabIndex={visible ? 0 : -1}
+              role="button"
               onClick={() => onOpen(item)}
+              onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') onOpen(item); }}
             >
-              <Image src={item.src} alt="" fill loading="eager" sizes="150px" />
-            </button>
+              {item.kind === 'video' ? (
+                <video
+                  src={item.src}
+                  poster={item.poster}
+                  muted
+                  playsInline
+                  controls
+                  preload="metadata"
+                  onClick={(event) => event.stopPropagation()}
+                  onPointerDown={(event) => event.stopPropagation()}
+                />
+              ) : (
+                <Image src={item.src} alt={item.title} fill sizes="(max-width: 740px) 76vw, 36vw" loading={index < 3 ? 'eager' : 'lazy'} />
+              )}
+              <div className="gallery-office-card-meta"><small>{item.detail}</small><strong>{item.title}</strong></div>
+              {item.kind === 'video' && <span className="gallery-office-card-badge">Video</span>}
+            </article>
           );
         })}
       </div>
-      <div className="gallery-dome-vignette" aria-hidden="true" />
+      <div className="gallery-office-controls">
+        <button type="button" onClick={() => move(-1)} aria-label="Previous office post">←</button>
+        <div className="gallery-office-dots">
+          {officeItems.map((item, index) => <button key={item.src} type="button" className={index === active ? 'is-active' : ''} onClick={() => setActive(index)} aria-label={`Show ${item.title}`} />)}
+        </div>
+        <button type="button" onClick={() => move(1)} aria-label="Next office post">→</button>
+        <button type="button" className="gallery-office-play" onClick={() => setPaused((current) => !current)}>{paused ? 'Play' : 'Pause'}</button>
+      </div>
     </div>
   );
 }
 
 export function GalleryExperience() {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const [masonryVisible, setMasonryVisible] = useState(false);
+  const masonryRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = masonryRef.current;
+    if (!section || !('IntersectionObserver' in window)) {
+      setMasonryVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setMasonryVisible(true);
+      observer.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="gallery-page">
       <section className="gallery-hero wrap" aria-labelledby="gallery-title">
         <div className="gallery-hero-copy">
-          <p className="gallery-eyebrow">ImagingIQ / Gallery</p>
+          <p className="gallery-eyebrow"><span>IMAGINGIQ</span><i>/</i><em>GALLERY</em></p>
           <h1 id="gallery-title">ImagingIQ<br /><em>in focus.</em></h1>
-          <p>A visual look at the work behind clinical AI.</p>
-          <a href="#circular" className="gallery-scroll-link">Explore the gallery <ArrowDown size={16} /></a>
+          <p>A closer look at the people, moments<br className="gallery-hero-break" /> and work behind ImagingIQ.</p>
+          <a href="#archive-title" className="gallery-scroll-link">Explore the gallery <ArrowDown size={17} /></a>
         </div>
-        <div className="gallery-hero-media" aria-label="A preview of ImagingIQ work">
-          <video autoPlay muted loop playsInline poster="/studio/home/deeptek-hero-poster.jpg" src="/studio/home/deeptek-hero.mp4" />
-          <div className="gallery-hero-media-shade" />
-          <div className="gallery-hero-media-meta"><span>IMAGINGIQ / VISUAL SYSTEM</span><strong>Where clinical signal becomes clear.</strong></div>
-          <div className="gallery-hero-photo gallery-hero-photo-0"><Image src={photos[0].src} alt="" fill sizes="180px" /></div>
-          <div className="gallery-hero-photo gallery-hero-photo-1"><Image src={photos[2].src} alt="" fill sizes="180px" /></div>
-        </div>
+        <figure className="gallery-hero-collage" aria-label="ImagingIQ people and moments">
+          <Image
+            className="gallery-hero-composite"
+            src="/studio/gallery/hero-composite-4k.png"
+            alt="ImagingIQ teammates sharing moments together"
+            fill
+            sizes="(max-width: 740px) 96vw, 58vw"
+            priority
+          />
+          <figcaption className="sr">Moments that move us.</figcaption>
+        </figure>
       </section>
-      <section className="gallery-section gallery-circular-section wrap" id="circular" aria-labelledby="circular-title">
-        <div className="gallery-section-head">
-          <h2 id="circular-title">Work in <em>motion.</em></h2>
-          <p>Hover a card for depth, then open it for a closer look.</p>
-        </div>
-        <CircularGallery onOpen={setSelected} />
-      </section>
-      <section className="gallery-section gallery-dome-section" aria-labelledby="dome-title">
+      <section className="gallery-office-section gallery-section" aria-labelledby="office-title">
         <div className="wrap">
           <div className="gallery-section-head">
-            <h2 id="dome-title">A wider <em>field of view.</em></h2>
-            <p>Explore the still dome and hover any image for depth.</p>
+            <div><p className="gallery-eyebrow"><span>IMAGINGIQ</span><i>/</i><em>OFFICE</em></p><h2 id="office-title">Inside the <em>moment.</em></h2></div>
+            <p>Our latest office stories, captured by the people who make ImagingIQ.<br /><a className="gallery-link-inline" href="https://www.linkedin.com/company/imaging-iq/posts/" target="_blank" rel="noreferrer">View ImagingIQ on LinkedIn ↗</a></p>
           </div>
-          <DomeGallery onOpen={setSelected} />
+          <OfficeCarousel onOpen={setSelected} />
         </div>
       </section>
-      <section className="gallery-section wrap gallery-masonry-section" aria-labelledby="archive-title">
+      <section ref={masonryRef} className={`gallery-section wrap gallery-masonry-section${masonryVisible ? ' is-visible' : ''}`} aria-labelledby="archive-title">
         <div className="gallery-section-head">
           <h2 id="archive-title">Photos <em>and films.</em></h2>
         </div>
         <div className="gallery-masonry">
-          {archive.map((item) => (
+          {archive.map((item, index) => (
             <button
               type="button"
-              className="gallery-masonry-card"
+              className={`gallery-masonry-card${item.title === 'Making room for ideas' ? ' gallery-masonry-card-focus' : ''}`}
+              style={{
+                '--masonry-index': index,
+                '--masonry-from': index % 2 === 0 ? '-34px' : '34px',
+              } as CSSProperties}
               key={item.title}
               onClick={() => setSelected(item)}
               aria-label={`${item.kind === 'video' ? 'Play' : 'Open'} ${item.title}`}

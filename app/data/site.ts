@@ -15,6 +15,7 @@ export const team = [
     role: "Designer",
     initials: "AS",
     accent: "pink" as Accent,
+    image: "/studio/people/aditya-sharma.png",
   },
   {
     name: "Akansha Bhardwaj",
@@ -28,6 +29,7 @@ export const team = [
     role: "DevOps",
     initials: "AN",
     accent: "blue" as Accent,
+    image: "/studio/people/ashutosh-nanda.png",
   },
   {
     name: "Bhanuraj Badal",
@@ -133,6 +135,13 @@ export const team = [
     initials: "G",
     accent: "violet" as Accent,
     image: "/studio/people/garv-restored.webp",
+  },
+  {
+    name: "Juhee",
+    role: "Assistant Manager | Executive Assistant",
+    initials: "J",
+    accent: "pink" as Accent,
+    image: "/studio/people/juhee.png",
   },
 ] as const;
 

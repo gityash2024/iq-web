@@ -73,7 +73,7 @@ export function ReadingRoomSurfaces() {
               </div>
             </Link>
           ))}
-          <article className="surface-card surface-trust">
+          <article className="surface-card surface-trust reveal" data-enter="right">
             <div className="surface-art">
               <Image src="/studio/home/report-handoff.webp" width={1440} height={960}
                 alt="Illustration of a clinician reviewing brain scans and a structured report on adjacent monitors"

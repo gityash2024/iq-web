@@ -37,12 +37,13 @@ export function Openings() {
               </div>
             </div>
             <a
-              className="button secondary"
-              href={
-                'mailto:careers@imagingiq.ai?subject=' + encodeURIComponent('Application — ' + j.title)
-              }
+              className="button secondary apply-coming-soon"
+              href="#"
+              aria-label={`Apply for ${j.title} — coming soon`}
+              onClick={(event) => event.preventDefault()}
             >
-              Apply <ArrowUpRight size={17} />
+              <span className="apply-label">Apply <ArrowUpRight size={17} /></span>
+              <span className="coming-soon-label" aria-hidden="true">Coming soon</span>
             </a>
           </div>
         ))}

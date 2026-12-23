@@ -49,7 +49,7 @@ export function Motion() {
     );
     document
       .querySelectorAll(
-        'main .reveal,main .section-header,main .tile,main .person,main .benefit,main .job,main .pair > figure,main .article-copy > section',
+        'main .reveal,main .section-header,main .tile,main .person,main .benefit,main .job,main .standards a,main .pair > figure,main .article-copy > section',
       )
       .forEach((el) => {
         if (el.getBoundingClientRect().top >= innerHeight) observer.observe(el);

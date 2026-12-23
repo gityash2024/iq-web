@@ -1,7 +1,8 @@
 'use client';
+import Image from 'next/image';
 import Link from 'next/link';
 import { FormEvent, useMemo, useState, useRef, useEffect } from 'react';
-import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react';
+import { ArrowUpRight, Send, X } from 'lucide-react';
 import { faq } from '../data/site';
 
 const prompts = [
@@ -80,7 +81,7 @@ export function Assistant() {
         aria-label={open ? 'Close IQ Assistant' : 'Open IQ Assistant'}
         onClick={() => setOpen((current) => !current)}
       >
-        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        {open ? <X size={22} /> : <Image className="assistant-brain" src="/assets/master/assistant-brain.png" width={34} height={31} alt="" />}
         <span className="assistant-pulse" />
       </button>
       <aside
@@ -94,7 +95,7 @@ export function Assistant() {
         aria-label="IQ Assistant"
       >
         <div className="assistant-head">
-          <div className="assistant-avatar">iq</div>
+          <div className="assistant-avatar" aria-label="ImagingIQ">iQ</div>
           <div>
             <strong>IQ Assistant</strong>
             <span>

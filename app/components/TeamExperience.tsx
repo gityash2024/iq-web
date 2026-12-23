@@ -14,7 +14,7 @@ const departments = [
     name: 'Management & operations',
     description: 'The people setting direction and making the work move.',
     icon: Users,
-    members: [13, 7, 16, 10],
+    members: [13, 7, 16, 10, 19],
   },
   {
     name: 'Data science & AI',
@@ -283,7 +283,7 @@ function DepartmentCard({ department }: { department: (typeof departments)[numbe
             <TiltCard key={person.name} className="team-member-card">
               <span className="team-member-light" aria-hidden="true" />
               <div className="team-member-portrait">
-                <Portrait src={image} alt={person.name} crop={image ? undefined : `${(index % 3) * 50}% ${Math.floor(index / 3) * 50}%`} />
+                <Portrait src={image} alt={person.name} className={person.name === 'Aditya Sharma' || person.name === 'Ashutosh Nanda' ? 'team-portrait-contain' : ''} crop={image ? undefined : `${(index % 3) * 50}% ${Math.floor(index / 3) * 50}%`} />
               </div>
               <div className="team-member-copy"><h4>{person.name}</h4><p>{person.role}</p></div>
             </TiltCard>
@@ -345,11 +345,11 @@ function Governance() {
         </div>
         <div className="team-governance-gallery">
           <div className="team-board-controls">
-            <span>Board of advisors</span>
+            <span>Board of advisors · 4 cards</span>
             <button type="button" onClick={() => move(-1)} disabled={!canScroll.back} aria-label="Previous board member" aria-controls="board-members"><ArrowLeft size={18} /></button>
             <button type="button" onClick={() => move(1)} disabled={!canScroll.forward} aria-label="Next board member" aria-controls="board-members"><ArrowRight size={18} /></button>
           </div>
-          <div ref={track} className="board-scroll" id="board-members">
+          <div ref={track} className="board-scroll" id="board-members" tabIndex={0} aria-label="Board of advisors, four cards">
             {boardMembers.map((member) => (
               <TiltCard className="board-card" key={member.name}>
                 <div className="board-avatar"><Portrait alt="Placeholder portrait" crop={member.crop} /></div>

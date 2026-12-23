@@ -1,4 +1,4 @@
-import { Artwork } from '../components/Artwork';
+import Image from 'next/image';
 import { Crumb } from '../components/Elements';
 import { DemoForm } from '../components/Forms';
 import { Mail, Phone, MessagesSquare, Newspaper, MapPin, Clock3 } from 'lucide-react';
@@ -20,7 +20,7 @@ export default function Contact() {
             Request a demo, discuss a pilot or share a research question. A member of our team will reply
             within two business days.
           </p>
-          <Artwork motif="connection" alt="Illustration of connected imaging sites" />
+          <figure className="contact-visual"><Image src="/studio/contact/contact-hero.png" alt="Soft translucent speech bubbles and an envelope representing conversation with ImagingIQ" width={1752} height={897} priority /></figure>
           <div className="channels">
             {channels.map(([title, text, I]) => (
               <a key={title} href={title === 'Phone' ? 'tel:+919876543210' : 'mailto:' + text}>
@@ -39,7 +39,7 @@ export default function Contact() {
               India
             </p>
             <Clock3 />
-            <p>Mon – Sat · 9 AM – 6 PM IST</p>
+            <p>Mon – Fri · 9 AM – 6 PM IST</p>
           </div>
         </div>
         <DemoForm />

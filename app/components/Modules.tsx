@@ -11,7 +11,7 @@ import {
   ArrowLeftRight,
 } from 'lucide-react';
 import { solutions } from '../data/site';
-import { ClinicalViewer } from './ClinicalViewer';
+import { MriWorklistCard } from './Workspace';
 import { productIcons } from './Visuals';
 function Decision() {
   const [action, setAction] = useState('');
@@ -87,7 +87,7 @@ function Queue() {
   );
 }
 function ModuleArt({ index }: { index: number }) {
-  if (!index) return <ClinicalViewer />;
+  if (!index) return <MriWorklistCard />;
   return (
     <div className="demo-art">
       <small>Illustrative example · {solutions[index].tag}</small>

@@ -18,7 +18,37 @@ const motifs: Record<Story['slug'], Motif> = {
   'insight-dicom-sr': 'dicom',
   'insight-saliency-attention': 'compare',
 };
+const caseVisuals: Record<string, string> = {
+  'case-radiology-triage': '/studio/cases/radiology-triage.png',
+  'case-clinician-loop': '/studio/cases/clinician-loop.png',
+  'case-multi-site': '/studio/cases/multi-site.png',
+  'case-longitudinal': '/studio/cases/longitudinal.png',
+  'case-calcium': '/studio/cases/calcium.png',
+  'case-drift': '/studio/cases/drift.png',
+};
+const insightVisuals: Record<string, string> = {
+  'insight-explainable-ai': '/studio/insights/explainable-ai.png',
+  'insight-trust-feature': '/studio/insights/trust-feature.png',
+  'insight-human-oversight': '/studio/insights/human-oversight.png',
+  'insight-drift-monitoring': '/studio/insights/drift-monitoring.png',
+  'insight-dicom-sr': '/studio/insights/dicom-sr.png',
+  'insight-saliency-attention': '/studio/insights/saliency-attention.png',
+};
 export function StoryArt({ item }: { item: Story }) {
+  if ('metric' in item) {
+    return (
+      <div className="case-story-visual">
+        <Image src={caseVisuals[item.slug]} fill sizes="(max-width: 740px) 92vw, 46vw" alt="" />
+      </div>
+    );
+  }
+  if (insightVisuals[item.slug]) {
+    return (
+      <div className="insight-story-visual">
+        <Image src={insightVisuals[item.slug]} fill sizes="(max-width: 740px) 92vw, 46vw" alt="" />
+      </div>
+    );
+  }
   return <Artwork motif={motifs[item.slug]} />;
 }
 export function StoryMeta({ item }: { item: Story }) {
@@ -33,12 +63,13 @@ export function StoryMeta({ item }: { item: Story }) {
     </div>
   );
 }
-export function StoryCard({ item, featured = false, cover }: { item: Story; featured?: boolean; cover?: string }) {
+export function StoryCard({ item, featured = false, cover, enter }: { item: Story; featured?: boolean; cover?: string; enter?: 'left' | 'right' }) {
   const isCase = 'metric' in item;
+  const visual = isCase ? caseVisuals[item.slug] : cover ?? insightVisuals[item.slug];
   return (
-    <Link className={featured ? 'feature' : 'tile'} href={'/' + item.slug + '/'}>
+    <Link className={featured ? 'feature' : 'tile'} data-enter={enter} href={'/' + item.slug + '/'}>
       <div className="tile-art">
-        {cover ? <Image className="story-cover" src={cover} width={506} height={504} alt="" /> : <StoryArt item={item} />}
+        {visual ? <Image className="story-cover" src={visual} fill sizes="(max-width: 740px) 92vw, (max-width: 1100px) 45vw, 32vw" alt="" /> : <StoryArt item={item} />}
       </div>
       <div className="tile-copy">
         {isCase && (
@@ -61,8 +92,13 @@ export function StoryCard({ item, featured = false, cover }: { item: Story; feat
 export function StoryGrid({ items, illustrated = false }: { items: readonly Story[]; illustrated?: boolean }) {
   return (
     <div className="tiles">
-      {items.map((item) => (
-        <StoryCard item={item} key={item.slug} cover={illustrated ? '/studio/home/' + item.slug + '.webp' : undefined} />
+      {items.map((item, index) => (
+        <StoryCard
+          item={item}
+          key={item.slug}
+          enter={index % 2 === 0 ? 'left' : 'right'}
+          cover={illustrated ? `/studio/home/${item.slug}.webp${['insight-explainable-ai', 'insight-trust-feature', 'insight-human-oversight'].includes(item.slug) ? '?v=4k' : ''}` : undefined}
+        />
       ))}
     </div>
   );

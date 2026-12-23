@@ -20,6 +20,69 @@
   padding: 0 2cqw;
   font-size: clamp(12px, 2.5cqw, 16px);
 }
+.station-mri-carousel {
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.mri-slide-carousel {
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+.mri-slide-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4cqw;
+  background: #f6f7ff;
+  isolation: isolate;
+}
+.mri-slide {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.025) translateZ(0);
+  transition: opacity .8s ease, transform 1.1s var(--ease);
+  will-change: opacity, transform;
+}
+.mri-slide.is-active {
+  z-index: 1;
+  opacity: 1;
+  transform: scale(1) translateZ(0);
+}
+.mri-slide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 0 2px;
+}
+.mri-slide-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c2c6dd;
+  transition: width .25s ease, background .25s ease, transform .25s ease;
+}
+.mri-slide-dots button:hover { transform: scale(1.2); }
+.mri-slide-dots button.is-active {
+  width: 24px;
+  border-radius: 10px;
+  background: #7040d8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mri-slide { transition: none; transform: none; }
+  .mri-slide-dots button { transition: none; }
+}
 .station-head,
 .station-caption,
 .station button,
@@ -176,6 +239,22 @@
 .station-caption svg {
   color: #0a8269;
 }
+.station .mri-slide-dots button {
+  display: block;
+  width: 8px;
+  height: 8px;
+  min-height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c2c6dd;
+}
+.station .mri-slide-dots button.is-active {
+  width: 24px;
+  height: 8px;
+  border-radius: 10px;
+  background: #7040d8;
+}
 @container (max-width:320px) {
   .station-head {
     font-size: 13px;
@@ -189,4 +268,335 @@
   .station p {
     font-size: 11px;
   }
+}
+
+/* The Solutions hero viewer keeps a fixed visual frame while the MRI data changes inside it. */
+.station-mri-worklist {
+  width: 100%;
+  padding: 0 1.9cqw 1.2cqw;
+  border-radius: clamp(22px, 3.2cqw, 42px);
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #fbfcff 68%, #f4f6ff 100%);
+}
+.worklist-top,
+.worklist-title,
+.worklist-actions,
+.worklist-controls,
+.worklist-toggle {
+  display: flex;
+  align-items: center;
+}
+.worklist-top {
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: clamp(16px, 3.1cqw, 30px) 1.8cqw clamp(14px, 2.6cqw, 26px);
+}
+.worklist-title {
+  min-width: 0;
+  gap: clamp(8px, 1.1cqw, 16px);
+  letter-spacing: -0.035em;
+}
+.worklist-title svg {
+  flex: 0 0 auto;
+  width: clamp(26px, 3.2cqw, 42px);
+  height: clamp(26px, 3.2cqw, 42px);
+  stroke-width: 1.8;
+}
+.worklist-title strong {
+  color: #161932;
+  font-size: clamp(18px, 2.8cqw, 31px);
+  font-weight: 680;
+  white-space: nowrap;
+}
+.worklist-title span {
+  color: #5c5976;
+  font-size: clamp(12px, 1.9cqw, 19px);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.worklist-actions {
+  gap: clamp(8px, 1.4cqw, 16px);
+}
+.worklist-icon-button {
+  width: clamp(32px, 3.9cqw, 48px);
+  min-height: clamp(32px, 3.9cqw, 48px) !important;
+  padding: 0 !important;
+  justify-content: center;
+  border: 0 !important;
+  background: transparent;
+  color: #161932;
+}
+.worklist-icon-button:hover {
+  background: #f0edff !important;
+}
+.worklist-icon-button svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: currentColor;
+  stroke-width: 1.8;
+}
+.worklist-viewport {
+  display: grid;
+  grid-template-columns: minmax(0, 3.1fr) minmax(110px, 0.92fr);
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  overflow: hidden;
+  border-radius: clamp(15px, 2.1cqw, 28px);
+  background: #080d1c;
+  color: #f8f8ff;
+}
+.worklist-main-view {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at center, #26375d 0%, #0d1427 70%);
+}
+.worklist-main-view img {
+  object-fit: contain;
+  padding: 5% 7%;
+  opacity: 0;
+  transform: scale(1.02) translate3d(10px, 0, 0);
+  transition: opacity .38s ease, transform .55s var(--ease);
+  will-change: opacity, transform;
+}
+.worklist-main-view .worklist-scan-image {
+  z-index: 1;
+}
+.worklist-main-view .worklist-scan-image.is-active {
+  z-index: 2;
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+.worklist-slice-count,
+.worklist-overlay-label {
+  position: absolute;
+  z-index: 4;
+  top: clamp(14px, 2.4cqw, 30px);
+  font-size: clamp(13px, 1.8cqw, 21px);
+  font-variant-numeric: tabular-nums;
+}
+.worklist-slice-count {
+  left: clamp(16px, 2.8cqw, 34px);
+}
+.worklist-overlay-label {
+  right: clamp(16px, 2.8cqw, 34px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #ce9eff;
+}
+.worklist-overlay-label svg {
+  width: 1.25em;
+  height: 1.25em;
+  color: currentColor;
+}
+.worklist-lesion {
+  position: absolute;
+  z-index: 3;
+  width: 17%;
+  aspect-ratio: 1.08;
+  border: 2px solid #bd75ff;
+  border-radius: 48% 52% 55% 45% / 54% 38% 62% 46%;
+  background: radial-gradient(ellipse at 45% 42%, #c28affaa 0%, #8e52eb4d 44%, transparent 74%);
+  box-shadow: 0 0 18px #b76bff99, inset 0 0 12px #efceff88;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: worklist-lesion-in .6s var(--ease) both;
+}
+.worklist-lesion-axial {
+  top: 42%;
+  left: 59%;
+  transform: rotate(-18deg);
+}
+.worklist-lesion-coronal {
+  top: 49%;
+  left: 53%;
+  transform: rotate(22deg) scale(.82);
+}
+.worklist-lesion-orbit {
+  top: 35%;
+  left: 45%;
+  transform: rotate(-8deg) scale(.9);
+}
+.worklist-previews {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  min-width: 0;
+  border-left: 1px solid #dfe5ff45;
+  background: #080d1c;
+}
+.worklist-preview {
+  position: relative;
+  min-width: 0;
+  min-height: 0 !important;
+  display: block !important;
+  overflow: hidden;
+  padding: 6% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+  color: #f8f8ff;
+  text-align: left;
+}
+.worklist-preview + .worklist-preview {
+  border-top: 1px solid #dfe5ff45 !important;
+}
+.worklist-preview:hover {
+  background: #ffffff0d !important;
+}
+.worklist-preview img {
+  object-fit: contain;
+  padding: 7% 9%;
+  opacity: .96;
+  transition: opacity .25s ease, transform .35s ease;
+}
+.worklist-preview:hover img {
+  opacity: 1;
+  transform: scale(1.035);
+}
+.worklist-preview span {
+  position: absolute;
+  z-index: 2;
+  left: clamp(10px, 1.8cqw, 24px);
+  bottom: clamp(10px, 1.7cqw, 21px);
+  font-size: clamp(12px, 1.7cqw, 19px);
+  letter-spacing: -0.02em;
+}
+.worklist-controls {
+  gap: clamp(12px, 2.2cqw, 30px);
+  padding: clamp(14px, 2.3cqw, 26px) 1.8cqw 0;
+}
+.worklist-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 0 1 auto;
+  min-width: min(42%, 310px);
+  overflow: hidden;
+  border: 1px solid #d7d8ec;
+  border-radius: clamp(10px, 1.3cqw, 16px);
+  background: #fbfbff;
+}
+.worklist-tabs button {
+  min-height: clamp(38px, 5.1cqw, 58px) !important;
+  padding: 0 clamp(10px, 1.6cqw, 22px) !important;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: clamp(9px, 1.1cqw, 14px) !important;
+  background: transparent;
+  color: #171a35;
+  font-size: clamp(12px, 1.8cqw, 20px);
+  font-weight: 560;
+}
+.worklist-tabs button[aria-selected='true'] {
+  background: #e9e2ff;
+  color: #5136c8;
+  font-weight: 680;
+}
+.worklist-range-label {
+  display: flex;
+  flex: 1 1 160px;
+  min-width: 80px;
+}
+.worklist-range-label input {
+  width: 100%;
+  accent-color: #6c39da;
+  cursor: pointer;
+}
+.worklist-toggle {
+  gap: clamp(8px, 1.1cqw, 14px);
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: #161932;
+  font-size: clamp(12px, 1.75cqw, 19px);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.worklist-toggle:hover {
+  background: transparent !important;
+}
+.worklist-toggle i {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: clamp(38px, 4.6cqw, 57px);
+  height: clamp(22px, 2.7cqw, 32px);
+  padding: 3px;
+  border-radius: 100px;
+  background: #a9afc8;
+  transition: background .25s ease;
+}
+.worklist-toggle i::after {
+  content: '';
+  display: block;
+  width: calc(clamp(22px, 2.1cqw, 26px) - 2px);
+  height: calc(clamp(22px, 2.1cqw, 26px) - 2px);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #17132c45;
+  transition: transform .25s var(--ease);
+}
+.worklist-toggle[aria-checked='true'] i {
+  background: #6532d6;
+}
+.worklist-toggle[aria-checked='true'] i::after {
+  transform: translateX(calc(clamp(38px, 4.6cqw, 57px) - clamp(22px, 2.1cqw, 26px) - 4px));
+}
+.worklist-footnote {
+  padding: clamp(12px, 1.9cqw, 20px) 1.8cqw 0;
+  color: #5c5976;
+  font-size: clamp(11px, 1.6cqw, 17px);
+}
+.station-mri-worklist:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  border-radius: 0;
+  padding: 2vw;
+}
+.station-mri-worklist.is-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  border-radius: 0;
+  padding: 2vw;
+}
+.station-mri-worklist.is-fullscreen .worklist-viewport {
+  max-height: calc(100vh - 190px);
+}
+.station-mri-worklist:fullscreen .worklist-viewport {
+  max-height: calc(100vh - 190px);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@keyframes worklist-scan-in {
+  from { opacity: 0; transform: scale(1.035) translate3d(12px, 0, 0); }
+  to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes worklist-lesion-in {
+  from { opacity: 0; scale: .8; }
+  to { opacity: 1; scale: 1; }
+}
+@media (max-width: 740px) {
+  .worklist-title span { display: none; }
+  .worklist-viewport { grid-template-columns: minmax(0, 2.7fr) minmax(86px, .9fr); aspect-ratio: 1.34 / 1; }
+  .worklist-controls { flex-wrap: wrap; gap: 12px; }
+  .worklist-tabs { min-width: 100%; order: 1; }
+  .worklist-range-label { order: 2; flex: 1 1 calc(100% - 108px); min-height: 32px; }
+  .worklist-toggle { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .worklist-main-view img,
+  .worklist-lesion,
+  .worklist-preview img { animation: none; transition: none; }
 }
