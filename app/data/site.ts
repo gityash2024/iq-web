@@ -94,12 +94,12 @@ export const team = [
     image: "/studio/people/rishabh-karnwal.jpg",
   },
   {
-    name: "Sanjeeb Dalai",
+    name: "Sanjib Kumar Dalai",
     role: "VP, Management & Operations",
     initials: "SD",
     accent: "violet" as Accent,
     image: "/studio/people/sanjeeb-dalai-4k.webp",
-    bio: "Sanjeeb is a distinguished US Healthcare Operations and Transformation Leader with extensive experience across the healthcare ecosystem, spanning payer and provider operations, end-to-end revenue cycle management, provider credentialing, payer enrollment, medical billing, claims management, accounts receivable, denial management and global teleradiology. He brings deep expertise in building, leading, scaling and transforming complex healthcare operations, with a strong understanding of the US healthcare landscape, global delivery models, commercial operations and enterprise business strategy. Sanjeeb has demonstrated leadership across IBM, TCS, Wipro, MDIndia Healthcare, GeBBS Healthcare Solutions, Sutherland Global Services and Assured Health Technologies, bringing cross-industry perspectives, operational excellence and strategic business insight to healthcare transformation initiatives. He is recognized for driving enterprise-wide operational transformation, optimizing business performance, strengthening financial and operational governance and establishing scalable, client-centric delivery models. He has led multicultural global teams, managed strategic client relationships, driven business growth and transformed traditional healthcare operations through AI, RPA, intelligent automation, analytics and digital innovation. His domain expertise spans US healthcare payer and provider operations, global teleradiology, medical imaging operations, PACS/RIS ecosystems, radiologist workforce management and technology-enabled diagnostic service delivery. Sanjeeb is passionate about building future-ready healthcare organizations through strategic vision, innovation, operational discipline, process excellence and collaborative leadership. He is committed to creating sustainable business value, enhancing client experience, improving financial performance, strengthening compliance and governance and delivering measurable transformation across the global healthcare ecosystem.",
+    bio: "Sanjib is a distinguished US Healthcare Operations and Transformation Leader with extensive experience across the healthcare ecosystem, spanning payer and provider operations, end-to-end revenue cycle management, provider credentialing, payer enrollment, medical billing, claims management, accounts receivable, denial management and global teleradiology. He brings deep expertise in building, leading, scaling and transforming complex healthcare operations, with a strong understanding of the US healthcare landscape, global delivery models, commercial operations and enterprise business strategy. Sanjib has demonstrated leadership across IBM, TCS, Wipro, MDIndia Healthcare, GeBBS Healthcare Solutions, Sutherland Global Services and Assured Health Technologies, bringing cross-industry perspectives, operational excellence and strategic business insight to healthcare transformation initiatives. He is recognized for driving enterprise-wide operational transformation, optimizing business performance, strengthening financial and operational governance and establishing scalable, client-centric delivery models. He has led multicultural global teams, managed strategic client relationships, driven business growth and transformed traditional healthcare operations through AI, RPA, intelligent automation, analytics and digital innovation. His domain expertise spans US healthcare payer and provider operations, global teleradiology, medical imaging operations, PACS/RIS ecosystems, radiologist workforce management and technology-enabled diagnostic service delivery. Sanjib is passionate about building future-ready healthcare organizations through strategic vision, innovation, operational discipline, process excellence and collaborative leadership. He is committed to creating sustainable business value, enhancing client experience, improving financial performance, strengthening compliance and governance and delivering measurable transformation across the global healthcare ecosystem.",
   },
   {
     name: "Seshasai Ganesan",
@@ -137,7 +137,7 @@ export const team = [
     image: "/studio/people/garv-restored.webp",
   },
   {
-    name: "Juhee",
+    name: "Juhii Panchaal Sharma",
     role: "Assistant Manager | Executive Assistant",
     initials: "J",
     accent: "pink" as Accent,
