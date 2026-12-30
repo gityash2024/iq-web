@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 const primary = [
+  ['Home', '/'],
+  ['About', '/about'],
   ['Solutions', '/solutions'],
   ['Explainable AI', '/explainable-ai'],
   ['Case studies', '/case-studies'],
   ['Insights', '/insights'],
-  ['Gallery', '/gallery'],
-  ['About', '/about'],
   ['Team', '/team'],
   ['Careers', '/careers'],
   ['Contact', '/contact'],

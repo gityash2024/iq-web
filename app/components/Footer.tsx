@@ -141,7 +141,7 @@ export function Footer() {
             </linearGradient>
           </defs>
           <text x="7" y="208" textLength="924" lengthAdjust="spacingAndGlyphs" fill="url(#mark-ink)">
-            Imaging
+            imaging
           </text>
           <text x="936" y="208" textLength="239" lengthAdjust="spacingAndGlyphs" fill="url(#mark-color)">
             iQ

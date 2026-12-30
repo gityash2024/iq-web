@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type R
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Brain, Code2, HeartHandshake, ShieldCheck, Users } from 'lucide-react';
 import { team } from '../data/site';
 import { ButtonLink } from './Elements';
+import { GalleryExperience } from './GalleryExperience';
 
 const portraitPool = team.filter((person): person is typeof team[number] & { image: string } => 'image' in person);
 
@@ -401,7 +402,12 @@ export function TeamExperience() {
 
       <section className="wrap team-directory section" id="directory"><div className="team-section-heading"><div><p className="team-overline">03 / The team</p><h2>Many specialties.<br />One thoughtful team.</h2></div><p>Every person brings a different lens to the same problem. Browse the groups that turn our clinical mission into a working product.</p></div><div className="team-department-grid">{departments.map((department) => <DepartmentCard key={department.name} department={department} />)}</div></section>
 
-      <section className="team-culture-section"><div className="wrap section"><div className="team-section-heading team-section-heading-centered"><div><p className="team-overline">04 / How we work</p><h2>Good work feels<br /><em>clear and human.</em></h2></div><p>We make space for deep work, direct feedback and the careful decisions that clinical software deserves.</p></div><div className="culture-bento"><div className="culture-bento-card culture-bento-wide"><span className="team-icon"><HeartHandshake size={18} /></span><h3>Clinician involvement</h3><p>We work with clinicians from the first design discussion through review in the reading room.</p><span className="culture-index">01</span></div><div className="culture-bento-card"><span className="team-icon"><ShieldCheck size={18} /></span><h3>Reliable deployment</h3><p>We test how software behaves under real workloads and across different imaging systems.</p><span className="culture-index">02</span></div><div className="culture-bento-card"><span className="team-icon"><Brain size={18} /></span><h3>Patient privacy</h3><p>Access controls, audit histories and careful handling of health information guide each release.</p><span className="culture-index">03</span></div></div></div></section>
+      <section className="team-gallery-section" id="gallery">
+        <div className="wrap section team-section-heading"><div><p className="team-overline">04 / Team moments</p><h2>People, moments<br />and progress.</h2></div><p>Our photo stories now live inside the Team experience, alongside the people and culture they show.</p></div>
+        <GalleryExperience compact />
+      </section>
+
+      <section className="team-culture-section"><div className="wrap section"><div className="team-section-heading team-section-heading-centered"><div><p className="team-overline">05 / How we work</p><h2>Good work feels<br /><em>clear and human.</em></h2></div><p>We make space for deep work, direct feedback and the careful decisions that clinical software deserves.</p></div><div className="culture-bento"><div className="culture-bento-card culture-bento-wide"><span className="team-icon"><HeartHandshake size={18} /></span><h3>Clinician involvement</h3><p>We work with clinicians from the first design discussion through review in the reading room.</p><span className="culture-index">01</span></div><div className="culture-bento-card"><span className="team-icon"><ShieldCheck size={18} /></span><h3>Reliable deployment</h3><p>We test how software behaves under real workloads and across different imaging systems.</p><span className="culture-index">02</span></div><div className="culture-bento-card"><span className="team-icon"><Brain size={18} /></span><h3>Patient privacy</h3><p>Access controls, audit histories and careful handling of health information guide each release.</p><span className="culture-index">03</span></div></div></div></section>
 
     </div>
   );

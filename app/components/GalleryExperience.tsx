@@ -189,7 +189,7 @@ function OfficeCarousel({ onOpen }: { onOpen: (item: GalleryItem) => void }) {
   );
 }
 
-export function GalleryExperience() {
+export function GalleryExperience({ compact = false }: { compact?: boolean }) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
   const [masonryVisible, setMasonryVisible] = useState(false);
   const masonryRef = useRef<HTMLElement>(null);
@@ -211,7 +211,7 @@ export function GalleryExperience() {
 
   return (
     <div className="gallery-page">
-      <section className="gallery-hero wrap" aria-labelledby="gallery-title">
+      {!compact && <section className="gallery-hero wrap" aria-labelledby="gallery-title">
         <div className="gallery-hero-copy">
           <p className="gallery-eyebrow"><span>IMAGINGIQ</span><i>/</i><em>GALLERY</em></p>
           <h1 id="gallery-title">ImagingIQ<br /><em>in focus.</em></h1>
@@ -229,7 +229,7 @@ export function GalleryExperience() {
           />
           <figcaption className="sr">Moments that move us.</figcaption>
         </figure>
-      </section>
+      </section>}
       <section className="gallery-office-section gallery-section" aria-labelledby="office-title">
         <div className="wrap">
           <div className="gallery-section-head">

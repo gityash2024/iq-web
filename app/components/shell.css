@@ -874,6 +874,26 @@
   .site-header .nav { display: grid; }
 }
 
+/* Keep the full navigation readable between desktop and phone widths. */
+@media (min-width: 681px) and (max-width: 1180px) {
+  .site-header .bar {
+    padding: 10px 10px 11px;
+  }
+  .site-header .nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+  }
+  .site-header .nav > a {
+    min-height: 34px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 12px;
+    white-space: normal;
+  }
+}
+
 /* Keep the homepage canvas visible behind the sticky header and its top inset. */
 body:has(.home-opening) {
   background: linear-gradient(118deg, #edf2f8 0%, #e7eef9 38%, #f1eff8 72%, #e8f4fa 100%);

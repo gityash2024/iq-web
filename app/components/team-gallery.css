@@ -1,0 +1,5 @@
+.team-gallery-section { background: #f7f8fc; }
+.team-gallery-section .team-section-heading { width: min(94%, 1500px); margin: 0 auto; padding-block: clamp(52px, 7vw, 100px) 24px; }
+.team-gallery-section .gallery-page { background: transparent; }
+.team-gallery-section .gallery-office-section { padding-top: 16px; }
+.team-gallery-section .gallery-masonry-section { padding-top: 44px; }

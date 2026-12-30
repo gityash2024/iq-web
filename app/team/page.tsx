@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { TeamExperience } from '../components/TeamExperience';
+import '../gallery/gallery.css';
+import '../components/team-gallery.css';
 
 export const metadata: Metadata = {
   title: 'Team',
