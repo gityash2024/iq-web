@@ -1,3 +1,13 @@
-import type { Metadata } from 'next'; import { LegalPage } from '../components/Legal';
-export const metadata: Metadata = { title: 'Terms of Service', description: 'The terms ImagingIQ operates under.' };
-export default function Page(){return <LegalPage label="Terms of Service" title="The terms we operate under." intro="Plain-language terms covering acceptable use, the clinical-use disclaimer, IP, and liability." sections={[{title:'Agreement',body:['By accessing or using ImagingIQ, you agree to these terms. If you do not agree, please do not use the service.']},{title:'Acceptable use',body:['You may use ImagingIQ only for lawful, clinical purposes. You may not reverse-engineer the service, attempt to extract model weights, or use outputs in violation of medical-device regulations applicable to your jurisdiction.']},{title:'Clinical-use disclaimer',body:['ImagingIQ is an AI-assist tool. It is not a replacement for clinical judgment. All outputs require sign-off by a qualified clinician before being used for diagnosis or treatment.']},{title:'Intellectual property',body:['The service, models, documentation, and brand assets remain ImagingIQ’s intellectual property. Your data and PHI remain yours.']},{title:'Limitation of liability',body:['To the maximum extent permitted by law, ImagingIQ’s aggregate liability shall not exceed fees paid in the twelve months preceding the claim.']},{title:'Termination',body:['Either party may terminate with 30 days written notice. Upon termination, we will assist with data export and confirm cryptographic erasure of PHI.']},{title:'Governing law',body:['These terms are governed by the laws of India. Disputes will be resolved in the courts of Gurugram, Haryana.']}]} />}
+import type { Metadata } from 'next';
+import { LegalPage } from '../components/Legal';
+
+export const metadata: Metadata = { title: 'Terms of Service', description: 'Staging draft of the ImagingIQ terms overview.' };
+
+export default function Page() {
+  return <LegalPage label="Terms of Service" title="Terms draft for review." intro="This is a staging draft. Final acceptable-use, clinical-use, intellectual-property, liability and governing-law language requires management and legal approval." sections={[
+    { title: 'Acceptable use', body: ['The final terms should describe lawful use, permitted workflows, prohibited activities and the responsibilities of each customer.'] },
+    { title: 'Clinical use', body: ['The public terms should clearly state that AI assistance does not replace qualified clinical judgment and that the approved workflow requires the appropriate human review.'] },
+    { title: 'Data and intellectual property', body: ['Ownership, data processing, model inputs, outputs and permitted use require an approved commercial and legal position.'] },
+    { title: 'Service terms', body: ['Liability, termination, export, retention, deletion and governing-law clauses are placeholders pending legal review.'] },
+  ]} />;
+}

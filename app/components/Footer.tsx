@@ -74,8 +74,8 @@ export function Footer() {
               />
             </Link>
             <p>
-              AI-assisted medical diagnostics — reliable, explainable, patient-centric. Built for the
-              clinicians who use it every day.
+              Intelligent imaging, expert radiology and connected care. This staging build uses
+              illustrative content for management review.
             </p>
           </div>
           <div className="footer-subscribe">
@@ -89,9 +89,10 @@ export function Footer() {
         <div className="footer-columns">
           <div className="foot-links">
             <strong>Product</strong>
-            <Link href="/solutions/">Solutions</Link>
-            <Link href="/explainable-ai/">Explainable AI</Link>
-            <Link href="/case-studies/">Case studies</Link>
+            <Link href="/teleradiology/">Teleradiology</Link>
+            <Link href="/technology-pacs/">Technology & PACS</Link>
+            <Link href="/ai-intelligence/">AI & Intelligence</Link>
+            <Link href="/quality-intelligence/">Quality Intelligence</Link>
             <Link href="/contact/">Live demo</Link>
           </div>
           <div className="foot-links">
@@ -99,7 +100,8 @@ export function Footer() {
             <Link href="/about/">About</Link>
             <Link href="/team/">Team</Link>
             <Link href="/careers/">Careers</Link>
-            <Link href="/insights/">Insights</Link>
+            <Link href="/specialties/">Specialties</Link>
+            <Link href="/resources/">Resources</Link>
             <Link href="/contact/">Contact</Link>
           </div>
           <div className="foot-links">

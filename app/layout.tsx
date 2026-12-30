@@ -8,22 +8,22 @@ import { Shell } from './components/Shell';
 export const metadata: Metadata = {
   metadataBase: new URL('https://imaging-iq-premium-2026.vercel.app'),
   title: {
-    default: 'ImagingIQ — AI-Assisted Medical Diagnostics, Built for Clinical Trust',
+    default: 'ImagingIQ — Intelligent Imaging. Expert Radiology. Connected Care.',
     template: '%s — ImagingIQ',
   },
   description:
-    'ImagingIQ runs explainable diagnostic AI across every modality and every anatomical region — with evidence visible and clinicians in command.',
+    'ImagingIQ connects illustrative teleradiology, imaging platform and radiology quality workflows for management review.',
   alternates: { canonical: './' },
   openGraph: {
-    title: 'ImagingIQ — AI-Assisted Medical Diagnostics, Built for Clinical Trust',
-    description: 'Clinical AI with evidence, oversight, and a clear path from scan to signed report.',
+    title: 'ImagingIQ — Intelligent Imaging. Expert Radiology. Connected Care.',
+    description: 'Illustrative staging overview of ImagingIQ services, technology and radiology quality intelligence.',
     type: 'website',
     images: ['/studio/brain.webp'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ImagingIQ — AI-Assisted Medical Diagnostics, Built for Clinical Trust',
-    description: 'Clinical AI with evidence, oversight, and a clear path from scan to signed report.',
+    title: 'ImagingIQ — Intelligent Imaging. Expert Radiology. Connected Care.',
+    description: 'Illustrative staging overview of ImagingIQ services, technology and radiology quality intelligence.',
     images: ['/studio/brain.webp'],
   },
 };

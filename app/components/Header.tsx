@@ -5,13 +5,13 @@ import { usePathname } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 
 const primary = [
-  ['Solutions', '/solutions'],
-  ['Explainable AI', '/explainable-ai'],
-  ['Case studies', '/case-studies'],
-  ['Insights', '/insights'],
-  ['Gallery', '/gallery'],
+  ['Teleradiology', '/teleradiology'],
+  ['Technology & PACS', '/technology-pacs'],
+  ['AI & Intelligence', '/ai-intelligence'],
+  ['Quality Intelligence', '/quality-intelligence'],
+  ['Specialties', '/specialties'],
   ['About', '/about'],
-  ['Team', '/team'],
+  ['Resources', '/resources'],
   ['Careers', '/careers'],
   ['Contact', '/contact'],
 ] as const;
@@ -28,7 +28,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={path === href || (href === '/case-studies' && path.startsWith('/case-')) || (href === '/insights' && path.startsWith('/insight-')) ? 'page' : undefined}
+              aria-current={path === href || (href === '/resources' && (path === '/insights' || path === '/case-studies' || path.startsWith('/insight-') || path.startsWith('/case-'))) ? 'page' : undefined}
             >
               {label}
             </Link>

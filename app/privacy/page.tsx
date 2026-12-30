@@ -1,3 +1,14 @@
-import type { Metadata } from 'next'; import { LegalPage } from '../components/Legal';
-export const metadata: Metadata = { title: 'Privacy Policy', description: 'How ImagingIQ collects, processes, and protects information.' };
-export default function Page(){return <LegalPage label="Privacy Policy" title="How we handle your data." intro="A plain-English summary of how ImagingIQ collects, processes, and protects information — including PHI handled under BAAs." sections={[{title:'Overview',body:['ImagingIQ provides AI-assisted diagnostic tools for medical imaging. This policy explains what information we collect, how we use it, and the choices you have. We treat patient health information (PHI) with the highest level of care and only process it under signed Business Associate Agreements (BAAs).']},{title:'Information we process',body:['We process three broad categories of data: Account data — name, email, role, organization. Usage telemetry — anonymized product analytics for reliability. PHI / imaging studies — processed only under BAA and never sold.']},{title:'PHI handling',body:['PHI is encrypted in transit (TLS 1.2+) and at rest (AES-256). Access is restricted to named personnel on a need-to-know basis with multi-factor authentication. All accesses are logged with non-repudiable audit trails.']},{title:'Sub-processors',body:['We use a minimal set of vetted sub-processors for hosting, monitoring, and deliverability. A current list is available on request and updated within 30 days of any change.']},{title:'Retention',body:['Account data is retained for the life of the account. PHI is retained only as long as contractually required and is deleted within 30 days of termination, with cryptographic erasure confirmation.']},{title:'Your rights',body:['You may request access, correction, or deletion of your personal data at any time. Reach us at privacy@imagingiq.ai.']}]} />}
+import type { Metadata } from 'next';
+import { LegalPage } from '../components/Legal';
+
+export const metadata: Metadata = { title: 'Privacy Policy', description: 'Staging draft of the ImagingIQ privacy overview.' };
+
+export default function Page() {
+  return <LegalPage label="Privacy Policy" title="Privacy and data handling draft." intro="This is a staging draft for management review. It outlines the topics that will need approved legal, security and operational language before publication." sections={[
+    { title: 'Scope', body: ['ImagingIQ provides AI-assisted medical imaging workflows. This draft describes the categories of information, controls and responsibilities that the final policy may cover.'] },
+    { title: 'Information categories', body: ['The final policy should distinguish account information, product telemetry and imaging or patient information handled under the applicable customer agreement.'] },
+    { title: 'Security controls', body: ['The final policy should describe approved encryption, access control, audit logging, retention, deletion, incident response and vendor-management controls.'] },
+    { title: 'Customer agreements', body: ['Business Associate Agreement language, PHI handling, hosting locations and cross-border access arrangements require management and legal approval before publication.'] },
+    { title: 'Contact', body: ['The final privacy contact and data-request process will be inserted after management review.'] },
+  ]} />;
+}

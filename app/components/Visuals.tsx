@@ -76,22 +76,10 @@ export function Facts({ company = false }: { company?: boolean }) {
   );
 }
 export const standards = [
-  ['HIPAA', 'PHI handling and audit logs', 'https://www.hhs.gov/hipaa/index.html', ShieldCheck, Fingerprint],
-  [
-    'SOC 2 Type II',
-    'Annual attestation',
-    'https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2',
-    FileBadge,
-    ClipboardList,
-  ],
-  [
-    'FDA pathway',
-    '510(k) advisory',
-    'https://www.fda.gov/medical-devices/digital-health-center-excellence',
-    Shield,
-    Route,
-  ],
-  ['DICOM · HL7 FHIR', 'PACS, RIS and EHR', 'https://www.dicomstandard.org/', Cable, Workflow],
+  ['Security controls', 'Illustrative PHI and access-control framework', '/privacy/', ShieldCheck, Fingerprint],
+  ['Auditability', 'Illustrative review and logging model', '/privacy/', FileBadge, ClipboardList],
+  ['Regulatory review', 'Status to be confirmed by management', '/contact/', Shield, Route],
+  ['DICOM · HL7 FHIR', 'Illustrative interoperability surface', '/technology-pacs/', Cable, Workflow],
 ] as const;
 export function Standards() {
   return (

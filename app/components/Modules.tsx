@@ -64,10 +64,10 @@ function Decision() {
 function Queue() {
   const [sort, setSort] = useState(true);
   const rows = [
-    ['Urgent', 'CT head', '0.94'],
-    ['High', 'Chest X-ray', '0.86'],
-    ['Routine', 'Brain MRI', '0.74'],
-    ['Routine', 'Abdominal US', '0.58'],
+    ['Illustrative', 'CT head', 'Review'],
+    ['Illustrative', 'Chest X-ray', 'Review'],
+    ['Illustrative', 'Brain MRI', 'Review'],
+    ['Illustrative', 'Abdominal US', 'Review'],
   ];
   return (
     <>
